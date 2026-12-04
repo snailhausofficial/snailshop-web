@@ -495,31 +495,37 @@
     font-size: 15px; font-weight: 700; text-decoration: none; margin-top: 8px;
   }
 
-  /* ── 3 ราคา + รูปตัวอย่าง ── */
-  .tier3-row { display: flex; gap: 8px; margin-bottom: 12px; }
-  .tier3 { flex: 1; min-width: 0; border: 1.5px solid var(--border); background: #fff; border-radius: 14px; padding: 8px 4px;
-    text-align: center; font-family: inherit; font-size: 12px; color: var(--muted); cursor: pointer; transition: all .15s; line-height: 1.3; }
-  .tier3 b { display: block; font-size: 21px; font-weight: 900; color: #1a237e; }
-  .tier3.active { border-color: var(--accent); background: var(--accent); color: #fff; }
-  .tier3.active b { color: #fff; }
-  .tier-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-  .tier-chips button { padding: 5px 13px; border-radius: 20px; border: 1.5px solid var(--border); background: #fff; color: var(--text);
-    font-family: inherit; font-size: 13px; cursor: pointer; }
-  .tier-chips button.on { border-color: var(--accent); color: var(--accent); background: #fff0f8; font-weight: 700; }
-  .gal { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 4px; margin-bottom: 4px; }
-  .gal::-webkit-scrollbar { height: 4px; } .gal::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-  .gal button { flex: none; scroll-snap-align: start; border: 0; padding: 0; background: #f6eef2; border-radius: 12px; overflow: hidden; cursor: zoom-in; }
-  .gal img { display: block; height: 210px; width: auto; max-width: 82vw; object-fit: cover; }
-  .gal-empty { border: 1.5px dashed var(--border); border-radius: 10px; background: #fdf5f9; color: var(--muted); font-size: 12px;
-    text-align: center; padding: 28px 12px; line-height: 1.6; width: 100%; }
-  .gal-hint { font-size: 11px; color: var(--muted); margin-bottom: 12px; }
-  .lb { display: none; position: fixed; inset: 0; z-index: 9998; background: rgba(15,8,12,.92); align-items: center; justify-content: center; }
-  .lb.open { display: flex; }
-  .lb img { max-width: 94vw; max-height: 82vh; border-radius: 10px; }
-  .lb button { position: absolute; background: rgba(255,255,255,.14); color: #fff; border: 0; border-radius: 50%; width: 44px; height: 44px;
-    font-size: 22px; cursor: pointer; font-family: inherit; }
-  .lb .lb-x { top: 14px; right: 14px; } .lb .lb-p { left: 10px; top: 50%; } .lb .lb-n { right: 10px; top: 50%; }
-  .lb .lb-c { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: #ddd; font-size: 13px; }
+  /* ── แท็บหลัก (ติดด้านบนตอนเลื่อน) ── */
+  .ptabs { position: sticky; top: 0; z-index: 50; display: flex; gap: 4px; align-items: center; padding: 8px max(10px, calc((100% - 640px) / 2));
+    background: rgba(255,247,250,.96); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-bottom: 1px solid var(--border); }
+  .ptabs button { flex: 1; min-width: 0; border: 0; background: none; font-family: inherit; font-size: 13px; color: var(--muted); padding: 9px 2px;
+    border-bottom: 2.5px solid transparent; cursor: pointer; white-space: nowrap; }
+  .ptabs button.on { color: var(--accent); border-bottom-color: var(--accent); font-weight: 800; }
+  .ptabs .pt-order { flex: 1.25; background: var(--accent); color: #fff; border-radius: 20px; border-bottom: 0; font-weight: 800; box-shadow: 0 3px 10px rgba(181,0,110,.25); }
+  .ptabs .pt-order.on { background: #1a237e; color: #ffd700; }
+  .pane[hidden] { display: none !important; }
+  .go-order { display: block; width: 100%; margin-top: 16px; background: var(--accent); color: #fff; border: 0; border-radius: var(--radius);
+    padding: 15px; font-size: 16px; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 4px 16px rgba(181,0,110,.25); }
+  /* ── popup ── */
+  .sm-ov { position: fixed; inset: 0; z-index: 10001; background: rgba(20,10,16,.55); display: flex; align-items: center; justify-content: center; padding: 18px; }
+  .sm-box { background: #fff; border-radius: 18px; padding: 20px 18px 16px; width: 100%; max-width: 360px; box-shadow: 0 12px 40px rgba(0,0,0,.25); animation: smIn .18s ease-out; }
+  @keyframes smIn { from { transform: translateY(12px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+  .sm-box h3 { font-size: 17px; color: var(--accent); margin-bottom: 10px; }
+  .sm-box ol { padding-left: 20px; font-size: 14px; line-height: 1.75; color: var(--text); }
+  .sm-box p { font-size: 14px; line-height: 1.6; color: var(--muted); }
+  .sm-sum { background: #fff0f8; border-radius: 10px; padding: 8px 10px; margin-top: 10px; font-size: 13px; color: var(--accent); font-weight: 700; }
+  .sm-btns { display: flex; gap: 8px; margin-top: 16px; }
+  .sm-btns button { flex: 1; border-radius: 12px; padding: 12px; font-size: 15px; font-weight: 800; font-family: inherit; cursor: pointer; border: 1.5px solid var(--border); background: #fff; color: var(--text); }
+  .sm-btns .sm-ok { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .sm-btns .sm-ok.danger { background: #d63a3a; border-color: #d63a3a; }
+  /* ── ปุ่มเสียง ── */
+  .snd-btn { position: fixed; left: 12px; bottom: 12px; z-index: 60; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--border);
+    background: #fff; font-size: 18px; cursor: pointer; box-shadow: var(--shadow); }
+  /* ── ทรง (ย่อ) ── */
+  .shape-toggle { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; border: 0; background: none; padding: 0;
+    font-family: inherit; font-size: 14px; color: var(--text); text-align: left; cursor: pointer; }
+  .shape-toggle small { color: var(--muted); font-size: 12px; }
+  .shape-toggle .st-sel { flex: none; color: var(--accent); font-weight: 700; font-size: 13px; }
   /* ใบสั่ง ขั้น 4 */
   .tqb { border: 2px solid var(--border); border-radius: 12px; margin-bottom: 8px; transition: border-color .15s, background .15s; overflow: hidden; }
   .tqb.on { border-color: var(--accent); background: #fff0f8; }
@@ -534,13 +540,17 @@
   .tq-chips button { padding: 4px 11px; border-radius: 20px; border: 1.5px solid var(--border); background: #fff; color: var(--text); font-family: inherit; font-size: 12px; cursor: pointer; }
   .tq-chips button.on { border-color: var(--accent); color: var(--accent); background: #fff; font-weight: 700; }
   .tq-imgs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
-  .tq-im { position: relative; flex: none; width: 76px; height: 76px; border-radius: 10px; overflow: hidden; border: 2px solid transparent; background: #f6eef2; }
+  .tq-im { position: relative; flex: none; width: 96px; height: 96px; border-radius: 12px; overflow: hidden; border: 3px solid transparent; background: #f6eef2; }
   .tq-im.liked { border-color: var(--accent); }
+  .tq-im .liked-tag { position: absolute; left: 0; right: 0; bottom: 0; background: var(--accent); color: #fff; font-size: 11px; font-weight: 800; text-align: center; padding: 2px 0; pointer-events: none; }
+  .tq-likes { display: inline-block; background: #fff0f8; border: 1.5px solid var(--accent-soft); color: var(--accent); border-radius: 20px; padding: 4px 12px; font-size: 12px; font-weight: 800; margin-top: 8px; }
+  @keyframes hpop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
   .tq-im > button { border: 0; padding: 0; background: none; width: 100%; height: 100%; cursor: zoom-in; }
   .tq-im img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .tq-im .heart { position: absolute; top: 3px; right: 3px; width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9);
-    color: #b9a0ad; font-size: 15px; line-height: 26px; text-align: center; cursor: pointer; padding: 0; }
-  .tq-im.liked .heart { color: var(--accent); }
+  .tq-im .heart { position: absolute; top: 5px; right: 5px; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--accent); background: #fff;
+    color: var(--accent); font-size: 19px; line-height: 30px; text-align: center; cursor: pointer; padding: 0; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+  .tq-im.liked .heart { background: var(--accent); color: #fff; }
+  .tq-im .heart.pop { animation: hpop .3s ease-out; }
   .tq-hint { font-size: 11px; color: var(--muted); margin-top: 4px; }
   .tq-hide { border: 0; background: none; color: var(--muted); font-family: inherit; font-size: 12px; cursor: pointer; padding: 6px 0 0; text-decoration: underline; }
   .tq img { width: 54px; height: 54px; object-fit: cover; border-radius: 8px; flex: none; background: #f6eef2; }
@@ -615,9 +625,8 @@
 })();
 </script>
 <script>
-window.onCfgApplied = function () {   // แท็บราคาที่เปิดอยู่ถูกปิดจากหลังบ้าน → ย้ายไปแท็บแรกที่ยังเปิด · ใบสั่งคิดเงินใหม่
-  var on = ['normal', 'paint', 'y2k'].filter(function (t) { return !document.getElementById('tab_' + t).classList.contains('cfg-off'); });
-  if (on.length && on.indexOf(window.curTier) < 0) switchTier(on[0]);
+window.onCfgApplied = function () {   // หลังบ้านเปิด/ปิดราคา → วาดแกลเลอรีและใบสั่งใหม่
+  if (window.SnailGal) SnailGal.refresh();
   if (typeof renderTypes === 'function') renderTypes();
 };
 </script>
@@ -642,19 +651,18 @@ window.onCfgApplied = function () {   // แท็บราคาที่เป
   <div class="benefit-item"><div class="check">✓</div> เลือกแบบเองได้</div>
 </div>
 
-<!-- PRICING TABLE -->
-<div class="section">
-  <div class="section-title">💰 ราคาเรทส่ง</div>
+<!-- แท็บหลัก · ลิงก์ ?tab=order / ?mode=mix เปิดแท็บกรอกใบสั่ง · ลิงก์อื่น (รวม #measure) เปิดแท็บราคา·รูป -->
+<nav class="ptabs" role="tablist" aria-label="เมนูหน้าเรทส่ง" id="ptabs">
+  <button type="button" role="tab" data-pane="gallery" class="on" aria-selected="true">ราคา · รูป</button>
+  <button type="button" role="tab" data-pane="shapes" aria-selected="false">ทรง (10)</button>
+  <button type="button" role="tab" data-pane="measure" aria-selected="false">วิธีวัด</button>
+  <button type="button" role="tab" data-pane="order" class="pt-order" aria-selected="false">กรอกใบสั่ง ›</button>
+</nav>
 
-  <!-- 3 ราคาหลัก · รูปและหมวดแก้ที่หลังบ้าน (site_cats / site_images) -->
-  <div class="tier3-row" role="tablist" aria-label="ราคาเรทส่ง">
-    <button class="tier3 active" id="tab_normal" data-cfg="price_normal" role="tab" onclick="switchTier('normal')"><b>39฿</b>ธรรมดา</button>
-    <button class="tier3" id="tab_paint" data-cfg="price_paint" role="tab" onclick="switchTier('paint')"><b>45฿</b>เพ้นท์ · การ์ตูน</button>
-    <button class="tier3" id="tab_y2k" data-cfg="price_y2k" role="tab" onclick="switchTier('y2k')"><b>69฿</b>Y2K · ปั้น · ชบา</button>
-  </div>
-  <div class="tier-chips" id="tierChips" aria-label="หมวดสไตล์"></div>
-  <div class="gal" id="tierGal"><div class="gal-empty">กำลังโหลดรูปตัวอย่าง…</div></div>
-  <div class="gal-hint" id="galHint">ปัดดูรูปเพิ่ม · แตะรูปเพื่อขยาย</div>
+<!-- แท็บ: ราคา · รูป (แกลเลอรีจาก /gallery.js · ใช้ร่วมกับหน้า /gallery/) -->
+<div class="section pane" id="pane-gallery" role="tabpanel">
+  <div class="section-title">💰 ราคาเรทส่ง · ผลงานจริง</div>
+  <div id="galMount"></div>
 
   <!-- 39 -->
   <div id="tier_normal" data-cfg="price_normal">
@@ -687,8 +695,14 @@ window.onCfgApplied = function () {   // แท็บราคาที่เป
 
   <p style="font-size:11px;color:var(--muted);margin-top:10px;">📦 ค่าส่งเหมา <strong>45 บาท</strong> / ออร์เดอร์ &nbsp;·&nbsp; ส่งพิเศษคิดตามจริง</p>
 
+  <button type="button" class="go-order" onclick="goTab('order')">ถูกใจแล้ว → กรอกใบสั่ง</button>
+</div>
+
+<!-- แท็บ: ทรง -->
+<div class="section pane" id="pane-shapes" role="tabpanel" hidden>
+  <div class="section-title">💅 ทรงที่มี (10 ทรง)</div>
   <!-- INFO CARDS -->
-  <div class="info-grid" style="margin-top:24px;">
+  <div class="info-grid" style="margin-top:0;">
     <div class="info-card">
       <div class="info-card-title">ทรงที่มี (10 ทรง)</div>
       <div class="info-tags" id="shapeInfoTags"></div>
@@ -705,8 +719,13 @@ window.onCfgApplied = function () {   // แท็บราคาที่เป
     </div>
   </div>
 
+</div>
+
+<!-- แท็บ: วิธีวัด -->
+<div class="section pane" id="pane-measure" role="tabpanel" hidden>
+  <div class="section-title">📏 วิธีวัดหน้าเล็บ</div>
   <!-- วิธีวัดเล็บ -->
-  <div class="measure-card" id="measure">
+  <div class="measure-card" style="margin-top:0;">
     <div class="info-card-title">วิธีวัดหน้าเล็บ</div>
     <div class="measure-steps">
       <div class="measure-step"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M38 100 V44 a22 22 0 0 1 44 0 V100" fill="#FDECD8" stroke="#3D2030" stroke-width="2"/><rect x="45" y="28" width="30" height="34" rx="9" fill="#fff" stroke="#3D2030" stroke-width="1.5"/><rect x="30" y="38" width="60" height="16" rx="2" fill="#FFD6E7" fill-opacity=".85" stroke="#FF8FA3" stroke-width="1.5"/></svg><p><b>1.</b> แปะเทปใสทับเล็บนิ้วโป้ง</p></div>
@@ -717,16 +736,9 @@ window.onCfgApplied = function () {   // แท็บราคาที่เป
   </div>
 </div>
 
-<!-- ORDER DIVIDER — กดเพื่อเปิดฟอร์ม -->
-<div class="order-divider" id="order" onclick="toggleOrderForm()">
-  <h2>📋 กรอกใบสั่งออร์เดอร์ <i class="order-toggle-icon" id="orderToggleIcon">▼</i></h2>
-  <p>กดที่นี่เพื่อกรอกใบสั่ง — ทีมจะแจ้งราคาสุดท้ายก่อนให้โอนค่ะ</p>
-</div>
-
-<!-- ══════════════════════════════
-     ORDER FORM (ซ่อนไว้ก่อน)
-══════════════════════════════ -->
-<div class="form-wrap" id="mainForm" style="display:none;">
+<!-- แท็บ: กรอกใบสั่ง -->
+<div class="pane" id="pane-order" role="tabpanel" hidden>
+<div class="form-wrap" id="mainForm">
 
   <!-- STEP 1 -->
   <div class="card" style="margin-top:16px;">
@@ -786,15 +798,15 @@ window.onCfgApplied = function () {   // แท็บราคาที่เป
     </div>
   </div>
 
-  <!-- STEP 2: ทรง -->
-  <div class="card section-pick" id="card-shape">
-    <div class="card-title"><div class="step-num">2</div>ทรงที่ต้องการ <span style="font-size:11px;font-weight:400;color:var(--muted);">(เลือกได้หลายทรง)</span></div>
-    <div class="shape-hint">แตะหรือชี้ที่ชื่อทรงเพื่อดูรูปและขนาด</div>
-    <div class="chip-wrap" id="shapeChips"></div>
-    <div class="shape-preview" id="shapeInline"></div>
+  <!-- STEP 2: ประเภทงาน + จำนวน + รูปที่ชอบ -->
+  <div class="card" id="card-style">
+    <div class="card-title"><div class="step-num">2</div>ประเภทงาน + จำนวน <span style="font-size:11px;font-weight:400;color:var(--muted);">(คละได้หลายราคา)</span></div>
+    <div id="typeRows"></div>
+    <div class="tq-sum" id="typeSum"></div>
+    <div class="rule-box" id="ruleBox">📌 งานคละตามใบสั่ง ร้านขอปรับเปลี่ยนแบบได้ไม่เกิน 5% ของจำนวน · แอดมินถ่ายรูปงานให้ดูก่อนส่งทุกครั้ง</div>
   </div>
 
-  <!-- STEP 3: ไซส์ -->
+  <!-- STEP 3: ไซส์ (เติม M ให้อัตโนมัติ) -->
   <div class="card" id="card-size">
     <div class="card-title"><div class="step-num">3</div>ไซส์ที่ต้องการ</div>
     <div class="size-row">
@@ -819,12 +831,16 @@ window.onCfgApplied = function () {   // แท็บราคาที่เป
     <div class="notice">S และ L มีจำนวนน้อยมาก — แนะนำสั่ง M เป็นหลักค่ะ · S+L รวมกันไม่เกิน 40 ชุด/ออร์เดอร์</div>
   </div>
 
-  <!-- STEP 4: ประเภทงาน + จำนวน (แทน "สไตล์ที่ชอบ") -->
-  <div class="card" id="card-style">
-    <div class="card-title"><div class="step-num">4</div>ประเภทงาน + จำนวน <span style="font-size:11px;font-weight:400;color:var(--muted);">(คละได้หลายราคา)</span></div>
-    <div id="typeRows"></div>
-    <div class="tq-sum" id="typeSum"></div>
-    <div class="rule-box" id="ruleBox">📌 งานคละตามใบสั่ง ร้านขอปรับเปลี่ยนแบบได้ไม่เกิน 5% ของจำนวน · แอดมินถ่ายรูปงานให้ดูก่อนส่งทุกครั้ง</div>
+  <!-- STEP 4: ทรง (ไม่บังคับ · ย่อไว้) -->
+  <div class="card section-pick" id="card-shape">
+    <button type="button" class="shape-toggle" id="shapeToggle" aria-expanded="false" aria-controls="shapeBody" onclick="toggleShapes()">
+      <span><b>4 · ทรง</b> <small>(ไม่บังคับ) · ไม่เลือก = ทีมคละให้</small></span><span class="st-sel" id="shapeSel">เลือก ▾</span>
+    </button>
+    <div id="shapeBody" hidden style="margin-top:10px;">
+      <div class="shape-hint">แตะหรือชี้ที่ชื่อทรงเพื่อดูรูปและขนาด</div>
+      <div class="chip-wrap" id="shapeChips"></div>
+      <div class="shape-preview" id="shapeInline"></div>
+    </div>
   </div>
 
   <!-- STEP 5: หมายเหตุ -->
@@ -883,125 +899,99 @@ window.onCfgApplied = function () {   // แท็บราคาที่เป
   <a href="https://line.me/R/ti/p/@snailshop" class="btn-line" target="_blank">ทัก LINE ทีม Snail</a>
 </div>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="รูปตัวอย่าง" onclick="if(event.target===this)lbClose()">
-  <img id="lbImg" alt="">
-  <button class="lb-x" onclick="lbClose()" aria-label="ปิด">✕</button>
-  <button class="lb-p" onclick="lbGo(-1)" aria-label="รูปก่อนหน้า">‹</button>
-  <button class="lb-n" onclick="lbGo(1)" aria-label="รูปถัดไป">›</button>
-  <div class="lb-c" id="lbC"></div>
 </div>
+
+<button type="button" class="snd-btn" id="sndBtn" aria-label="ปิดเสียง">🔈</button>
+<script src="../gallery.js"></script>
 <script>
 var currentMode = 'pick';
 var selectedPrice = 39;
 
-/* ══ 3 ราคา + รูปตัวอย่าง + หมวด ══
-   ข้อมูลจากหลังบ้าน order.snailshop.org/staff → 🌐 เว็บไซต์ → รูปตัวอย่าง (ตาราง site_cats / site_images · อ่านอย่างเดียว)
-   โหลดไม่ได้ / ยังไม่มีรูป → ใช้รูปสำรองในโฟลเดอร์ img/ */
-var SB = 'https://aerkekwwzykppjwpdhvh.supabase.co', SB_KEY = 'sb_publishable_bVSZ-bCC_C-Sd34KvVwe0Q_Z7a7JNaw', GAL_KEY = 'snail_gal';
-var TIERS = ['normal', 'paint', 'y2k'];
+/* ══ 3 ราคา + รูปผลงาน · โค้ดแกลเลอรีอยู่ที่ /gallery.js (ใช้ร่วมกับหน้า /gallery/) ══ */
+var SB = 'https://aerkekwwzykppjwpdhvh.supabase.co', SB_KEY = 'sb_publishable_bVSZ-bCC_C-Sd34KvVwe0Q_Z7a7JNaw';   // ส่งใบสั่ง (rpc submit_reseller_order)
+var TIERS = SnailGal.TIERS;
 var TIER_INFO = {
   normal: { price: 39, name: 'ธรรมดา', note: '50+ ชุด ฿35 · 100+ ชุด ฿33' },
   paint:  { price: 45, name: 'เพ้นท์ · การ์ตูน', note: 'ราคาเดียว' },
   y2k:    { price: 69, name: 'งานพิเศษ', note: 'ราคาเดียว · แยกจำนวนตามแบบได้' }
 };
-var GAL_FALLBACK = {
-  normal: { cats: ['หวานๆ', 'แฟรช', 'อลัง', 'ลูกแก้ว', 'เรียบหรู'], imgs: [{ src: '../img/39-1.webp', cats: [] }] },
-  paint:  { cats: ['เพ้นท์', 'อะไหล่การ์ตูน'], imgs: [{ src: '../img/45-1.webp', cats: [] }] },
-  y2k:    { cats: ['Y2K', 'ปั้น', 'ชบา'], imgs: [{ src: '../img/69-y2k-1.webp', cats: ['Y2K'] }, { src: '../img/69-pan-1.webp', cats: ['ปั้น'] }, { src: '../img/69-chaba-1.webp', cats: ['ชบา'] }] }
-};
-var GAL = null, curTier = 'normal', curCat = '', lbList = [], lbIdx = 0;
+var GAL = null;
+function showPricePane(t) { TIERS.forEach(function (k) { document.getElementById('tier_' + k).style.display = k === t ? 'block' : 'none'; }); }
+var GV = SnailGal.mount(document.getElementById('galMount'), { onTier: showPricePane });
+SnailGal.onData(function (d) { GAL = d; document.getElementById('y2kNames').textContent = d.y2k.cats.join(' / '); showPricePane(GV.tier); renderTypes(); });
 
-function buildGal(raw) {
-  var g = {};
-  TIERS.forEach(function (t) {
-    var cs = (raw.cats || []).filter(function (c) { return c.tier === t; });
-    var names = {}; cs.forEach(function (c) { names[c.id] = c.name; });
-    var imgs = (raw.imgs || []).filter(function (i) { return i.tier === t && /^[a-z0-9]+\/[A-Za-z0-9_.-]+$/.test(i.path); }).map(function (i) {
-      return { path: i.path, src: SB + '/storage/v1/object/public/site-images/' + i.path, cats: (i.cats || []).map(function (id) { return names[id]; }).filter(Boolean) };
-    });
-    var fb = GAL_FALLBACK[t];
-    g[t] = { cats: cs.length ? cs.map(function (c) { return c.name; }) : fb.cats, imgs: imgs.length ? imgs : fb.imgs };
+/* ── popup (แทนกล่องเทาของเบราว์เซอร์) ── */
+var RULES = ['ราคาส่ง 39 · 45 · 69 ฿ ไม่มีขั้นต่ำ', 'ส่วนลด 35/33 นับเฉพาะงาน 39฿', 'งานคละ ร้านปรับแบบได้ไม่เกิน 5%', 'แอดมินถ่ายรูปงานให้ดูก่อนส่งเสมอ', 'ค่าส่ง 45฿/ออร์เดอร์ · ทีมแจ้งยอดสุดท้ายทาง LINE ก่อนโอน'];
+function sModal(o) {
+  return new Promise(function (res) {
+    var ov = el('div', 'sm-ov'), box = el('div', 'sm-box'), last = document.activeElement;
+    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', o.title);
+    box.appendChild(el('h3', null, o.title));
+    if (o.lines) { var ol = el('ol'); o.lines.forEach(function (t) { ol.appendChild(el('li', null, t)); }); box.appendChild(ol); }
+    if (o.text) box.appendChild(el('p', null, o.text));
+    if (o.sum) box.appendChild(el('div', 'sm-sum', o.sum));
+    var bs = el('div', 'sm-btns'), ok = el('button', 'sm-ok' + (o.danger ? ' danger' : ''), o.ok || 'ตกลง');
+    ok.type = 'button';
+    if (o.cancel) { var no = el('button', null, o.cancel); no.type = 'button'; no.onclick = function () { done(false); }; bs.appendChild(no); }
+    ok.onclick = function () { done(true); }; bs.appendChild(ok);
+    box.appendChild(bs); ov.appendChild(box); document.body.appendChild(ov);
+    ov.onclick = function (e) { if (e.target === ov && o.cancel) done(false); };
+    var key = function (e) { if (e.key === 'Escape' && o.cancel) done(false); };
+    document.addEventListener('keydown', key);
+    setTimeout(function () { ok.focus(); }, 30);
+    function done(v) { document.removeEventListener('keydown', key); ov.remove(); if (last && last.focus) try { last.focus(); } catch (e) {} res(v); }
   });
-  return g;
-}
-function setGal(g) { GAL = g; renderGal(); renderTypes(); }
-function loadGal() {
-  var cached = null;
-  try { cached = JSON.parse(localStorage.getItem(GAL_KEY)); } catch (e) {}
-  if (cached) setGal(buildGal(cached));
-  var t = setTimeout(function () { if (!GAL) setGal(buildGal({})); }, 4000);
-  var get = function (q) { return fetch(SB + '/rest/v1/' + q, { headers: { apikey: SB_KEY } }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); };
-  Promise.all([get('site_cats?select=id,tier,name&order=sort,id'), get('site_images?select=tier,path,cats&order=sort,id')]).then(function (res) {
-    var raw = { cats: res[0], imgs: res[1] };
-    try { localStorage.setItem(GAL_KEY, JSON.stringify(raw)); } catch (e) {}
-    clearTimeout(t); setGal(buildGal(raw));
-  }).catch(function () { clearTimeout(t); if (!GAL) setGal(buildGal({})); });
 }
 
-function switchTier(t) {
-  curTier = t; curCat = '';
-  TIERS.forEach(function (k) {
-    document.getElementById('tab_' + k).classList.toggle('active', k === t);
-    document.getElementById('tab_' + k).setAttribute('aria-selected', k === t);
-    document.getElementById('tier_' + k).style.display = k === t ? 'block' : 'none';
-  });
-  renderGal();
+/* ── เสียงกด (สร้างเสียงเอง ไม่ต้องโหลดไฟล์) · ปุ่ม 🔈 มุมซ้ายล่างปิดได้ เครื่องจำไว้ ── */
+var SND = { ctx: null, mute: false };
+try { SND.mute = localStorage.getItem('snail_mute') === '1'; } catch (e) {}
+function beep(kind) {
+  if (SND.mute) return;
+  try {
+    var C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+    SND.ctx = SND.ctx || new C();
+    var c = SND.ctx, t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine';
+    if (kind === 'pop') { o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(1040, t + 0.09); }
+    else o.frequency.setValueAtTime(kind === 'del' ? 300 : 1250, t);
+    var dur = kind === 'pop' ? 0.14 : kind === 'del' ? 0.12 : 0.035;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(kind === 'tick' ? 0.08 : 0.16, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
+  } catch (e) {}
 }
-function renderGal() {
-  var chips = document.getElementById('tierChips'), gal = document.getElementById('tierGal'), hint = document.getElementById('galHint');
-  if (!GAL) return;
-  var g = GAL[curTier];
-  if (g.cats.indexOf(curCat) < 0) curCat = '';
-  chips.textContent = ''; gal.textContent = '';
-  [''].concat(g.cats).forEach(function (c) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.textContent = c || 'ทั้งหมด'; b.className = c === curCat ? 'on' : ''; b.setAttribute('aria-pressed', c === curCat);
-    b.onclick = function () { curCat = c; renderGal(); };
-    chips.appendChild(b);
-  });
-  lbList = g.imgs.filter(function (i) { return !curCat || i.cats.indexOf(curCat) >= 0; });
-  if (!lbList.length) {
-    var e = document.createElement('div'); e.className = 'gal-empty';
-    e.textContent = 'ยังไม่มีรูปหมวด "' + curCat + '" บนเว็บ · ทักถามทีมทาง LINE ได้เลยค่ะ';
-    gal.appendChild(e);
-  }
-  lbList.forEach(function (im, k) {
-    var b = document.createElement('button'), img = document.createElement('img');
-    b.type = 'button'; b.setAttribute('aria-label', 'ขยายรูปที่ ' + (k + 1));
-    img.src = im.src; img.alt = 'ตัวอย่างงาน ' + TIER_INFO[curTier].price + '฿' + (im.cats.length ? ' · ' + im.cats.join(', ') : '');
-    if (k > 1) img.loading = 'lazy';
-    b.appendChild(img); b.onclick = function () { lbOpen(k); };
-    gal.appendChild(b);
-  });
-  gal.scrollLeft = 0;
-  hint.textContent = lbList.length > 1 ? lbList.length + ' รูป · ปัดดูรูปเพิ่ม · แตะรูปเพื่อขยาย' : lbList.length ? 'แตะรูปเพื่อขยาย' : '';
-  var y = GAL.y2k.cats.join(' · ');
-  document.getElementById('y2kNames').textContent = GAL.y2k.cats.join(' / ');
-  var tb = document.getElementById('tab_y2k'); tb.textContent = ''; tb.appendChild(document.createElement('b')).textContent = '69฿'; tb.appendChild(document.createTextNode(y));
-}
-function lbOpen(k) { lbIdx = k; lbShow(); document.getElementById('lb').classList.add('open'); document.body.style.overflow = 'hidden'; }
-function lbShow() {
-  var im = lbList[lbIdx]; if (!im) return;
-  var el = document.getElementById('lbImg'); el.src = im.src; el.alt = 'ตัวอย่างงาน ' + TIER_INFO[curTier].price + '฿';
-  document.getElementById('lbC').textContent = (lbIdx + 1) + ' / ' + lbList.length + (im.cats.length ? ' · ' + im.cats.join(', ') : '');
-  document.querySelector('#lb .lb-p').style.display = document.querySelector('#lb .lb-n').style.display = lbList.length > 1 ? '' : 'none';
-}
-function lbGo(d) { lbIdx = (lbIdx + d + lbList.length) % lbList.length; lbShow(); }
-function lbClose() { document.getElementById('lb').classList.remove('open'); document.body.style.overflow = ''; }
-document.addEventListener('keydown', function (e) {
-  if (!document.getElementById('lb').classList.contains('open')) return;
-  if (e.key === 'Escape') lbClose(); else if (e.key === 'ArrowLeft') lbGo(-1); else if (e.key === 'ArrowRight') lbGo(1);
-});
 (function () {
-  var x0 = null, lb = document.getElementById('lb');
-  lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-  lb.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) lbGo(dx < 0 ? 1 : -1); x0 = null; });
+  var b = document.getElementById('sndBtn');
+  var show = function () { b.textContent = SND.mute ? '🔇' : '🔈'; b.setAttribute('aria-label', SND.mute ? 'เปิดเสียง' : 'ปิดเสียง'); };
+  b.onclick = function (e) { e.stopPropagation(); SND.mute = !SND.mute; try { localStorage.setItem('snail_mute', SND.mute ? '1' : '0'); } catch (x) {} show(); beep('tick'); };
+  show();
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('button, .chip, .toggle-btn, .tier-card, .info-tag.tap');
+    if (!t || t === b || t.closest('.sm-box')) return;
+    beep(t.classList.contains('heart') ? 'pop' : 'tick');
+  }, true);
 })();
+
+/* ── แท็บหลัก ── */
+var rulesShown = false, initTab = true;   // เปิดหน้าครั้งแรกไม่เลื่อนจอ
+function goTab(k) {
+  document.querySelectorAll('#ptabs button').forEach(function (b) { var on = b.dataset.pane === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  document.querySelectorAll('.pane').forEach(function (p) { p.hidden = p.id !== 'pane-' + k; });
+  var nav = document.getElementById('ptabs');
+  if (Math.abs(window.scrollY - nav.offsetTop) > 2 && !initTab) window.scrollTo(0, nav.offsetTop);
+  if (k === 'order' && !rulesShown) { rulesShown = true; sModal({ title: 'ก่อนกรอกใบสั่ง', lines: RULES, ok: 'รับทราบ เริ่มกรอก' }); }
+}
+document.querySelectorAll('#ptabs button').forEach(function (b) { b.onclick = function () { goTab(b.dataset.pane); }; });
+document.addEventListener('click', function (e) {   // ลิงก์ในหน้า #measure / #order → สลับแท็บแทนเลื่อน
+  var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+  var m = { '#measure': 'measure', '#order': 'order', '#shapes': 'shapes', '#gallery': 'gallery' }[a.getAttribute('href')];
+  if (m) { e.preventDefault(); goTab(m); }
+});
 
 /* ── ใบสั่ง ขั้น 4: จำนวนแยกราคา + คิดเงิน ──
    39฿: ลดตามจำนวนงาน 39 เท่านั้น (50+ = 35 · 100+ = 33) · 45/69 ราคาเดียว · เปลี่ยนแบบได้ไม่เกิน 5% (ปัดขึ้น) */
 var QTY = { normal: 0, paint: 0, y2k: {} }, MIX69 = 'คละแบบ';
-function tierOn(t) { var el = document.getElementById('tab_' + t); return !!el && !el.classList.contains('cfg-off'); }
+function tierOn(t) { return SnailGal.tierOn(t); }
 function y2kSum() { var n = 0; for (var k in QTY.y2k) n += QTY.y2k[k] || 0; return n; }
 function qtyOf(t) { return !tierOn(t) ? 0 : t === 'y2k' ? y2kSum() : QTY[t]; }
 function unit39(n) { return n >= 100 ? 33 : n >= 50 ? 35 : 39; }
@@ -1023,7 +1013,11 @@ function stepper(get, set, label) {
   m.setAttribute('aria-label', 'ลด ' + label); pl.setAttribute('aria-label', 'เพิ่ม ' + label);
   i.type = 'number'; i.inputMode = 'numeric'; i.min = '0'; i.max = '9999'; i.value = get(); i.setAttribute('aria-label', 'จำนวน ' + label);
   var put = function (v) { v = Math.max(0, Math.min(9999, Math.floor(Number(v) || 0))); set(v); i.value = v; onQty(); };
-  m.onclick = function () { put(get() - 1); }; pl.onclick = function () { put(get() + 1); };
+  m.onclick = function () {
+    if (get() === 1) return sModal({ title: 'ลบ ' + label + ' ออก?', text: 'จำนวนจะเหลือ 0 ชุด', ok: 'ลบ', cancel: 'ไม่ลบ', danger: true }).then(function (ok) { if (ok) { beep('del'); put(0); } });
+    put(get() - 1);
+  };
+  pl.onclick = function () { put(get() + 1); };
   i.oninput = function () { put(i.value === '' ? 0 : i.value); if (i.value === '0' && document.activeElement === i) i.select(); };
   i.onfocus = function () { i.select(); };
   w.appendChild(m); w.appendChild(i); w.appendChild(pl);
@@ -1034,7 +1028,7 @@ var MAX_LIKES = 30;
 function likedPaths() { return Object.keys(LIKE_IMGS).filter(function (k) { return LIKE_IMGS[k]; }); }
 function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function renderTier(t) {
-  var g = (GAL || GAL_FALLBACK)[t], info = TIER_INFO[t], open = OPEN[t] || qtyOf(t) > 0;
+  var g = (GAL || SnailGal.FALLBACK)[t], info = TIER_INFO[t], open = OPEN[t] || qtyOf(t) > 0;
   var box = el('div', 'tqb' + (open ? ' open' : '')), head = el('div', 'tq'), img = el('img'), tx = el('div', 'tq-t');
   box.id = 'tq_' + t;
   img.src = (g.imgs[0] || {}).src || ''; img.alt = ''; img.loading = 'lazy';
@@ -1084,26 +1078,39 @@ function renderTier(t) {
     var liked = !!(im.path && LIKE_IMGS[im.path]), w = el('div', 'tq-im' + (liked ? ' liked' : '')), zb = el('button'), pic = el('img');
     zb.type = 'button'; zb.setAttribute('aria-label', 'ขยายรูปที่ ' + (k + 1));
     pic.src = im.src; pic.alt = ''; pic.loading = 'lazy'; zb.appendChild(pic);
-    zb.onclick = function () { lbList = list; lbOpen(k); };
+    zb.onclick = function () { SnailGal.openLB(list, k); };
     w.appendChild(zb);
+    if (liked) w.appendChild(el('span', 'liked-tag', '♥ ชอบ'));
     if (im.path) {
       var h = el('button', 'heart', liked ? '♥' : '♡'); h.type = 'button'; h.setAttribute('aria-pressed', liked); h.setAttribute('aria-label', (liked ? 'เลิกชอบ' : 'ชอบ') + 'รูปที่ ' + (k + 1));
       h.onclick = function () {
         if (!LIKE_IMGS[im.path] && likedPaths().length >= MAX_LIKES) return alert('กด ♡ ได้สูงสุด ' + MAX_LIKES + ' รูปค่ะ');
         LIKE_IMGS[im.path] = !LIKE_IMGS[im.path]; rerenderTier(t); updateSummary();
+        var nh = document.querySelector('#tq_' + t + ' .tq-im:nth-child(' + (k + 1) + ') .heart'); if (nh) nh.classList.add('pop');
       };
       w.appendChild(h);
     }
     strip.appendChild(w);
   });
   body.appendChild(strip);
-  if (list.some(function (i) { return i.path; })) body.appendChild(el('div', 'tq-hint', 'แตะ ♡ ที่รูปที่ชอบ ทีมจะดูรูปนี้ตอนจัดงาน · แตะรูปเพื่อขยาย'));
+  if (list.some(function (i) { return i.path; })) {
+    var nL = g.imgs.filter(function (i) { return i.path && LIKE_IMGS[i.path]; }).length;
+    body.appendChild(el('div', 'tq-hint', 'กด ♡ ที่รูปที่อยากได้ ทีมจัดงานตามรูปที่ชอบ · แตะรูปเพื่อขยาย'));
+    if (nL) body.appendChild(el('div', 'tq-likes', '♥ ชอบแล้ว ' + nL + ' รูป'));
+  }
   if (t !== 'normal') {
     var hide = el('button', 'tq-hide', 'ไม่เอา ' + info.price + '฿ · ซ่อน ▴'); hide.type = 'button';
     hide.onclick = function () {
-      if (qtyOf(t) > 0 && !confirm('เอางาน ' + info.price + '฿ ออกจากใบสั่ง?')) return;
-      if (t === 'y2k') for (var k in QTY.y2k) QTY.y2k[k] = 0; else QTY[t] = 0;
-      OPEN[t] = false; rerenderTier(t); fillM(); updateSummary();
+      var nL = g.imgs.filter(function (i) { return i.path && LIKE_IMGS[i.path]; }).length;
+      var go = function () {
+        if (t === 'y2k') for (var k in QTY.y2k) QTY.y2k[k] = 0; else QTY[t] = 0;
+        g.imgs.forEach(function (i) { if (i.path) LIKE_IMGS[i.path] = false; });
+        if (LIKE_CATS[t]) LIKE_CATS[t] = {};
+        OPEN[t] = false; rerenderTier(t); fillM(); updateSummary();
+      };
+      if (qtyOf(t) === 0 && !nL) return go();
+      sModal({ title: 'เอางาน ' + info.price + '฿ ออก?', text: 'จำนวน ' + qtyOf(t) + ' ชุด' + (nL ? ' และ ♥ ' + nL + ' รูป' : '') + 'ของราคานี้จะถูกล้าง', ok: 'เอาออก', cancel: 'ไม่ลบ', danger: true })
+        .then(function (ok) { if (ok) { beep('del'); go(); } });
     };
     body.appendChild(hide);
   }
@@ -1115,7 +1122,7 @@ function renderTypes() {
   var box = document.getElementById('typeRows');
   if (!box) return;
   box.textContent = '';
-  var g = GAL || GAL_FALLBACK, keep = {};
+  var g = GAL || SnailGal.FALLBACK, keep = {};
   g.y2k.cats.concat([MIX69]).forEach(function (c) { keep[c] = QTY.y2k[c] || 0; });
   QTY.y2k = keep;
   TIERS.forEach(function (t) { if (tierOn(t)) box.appendChild(renderTier(t)); });
@@ -1264,11 +1271,10 @@ setMode(currentMode, null);
 (function(){
   if (location.hash !== '#mix' && !/[?&]mode=mix\b/.test(location.search)) return;
   setMode('mix', document.getElementById('btn-mix'));
-  var form = document.getElementById('mainForm');
-  form.style.display = 'block';
-  document.getElementById('orderToggleIcon').classList.add('open');
-  setTimeout(function(){ document.getElementById('order').scrollIntoView({block:'start'}); }, 80);
+  initTab = false; goTab('order');
 })();
+if (/[?&]tab=order\b/.test(location.search)) { initTab = false; goTab('order'); }
+initTab = false;
 
 function selectTier(el, price) {
   if (currentMode !== 'mix') { updateSummary(); return; }
@@ -1278,7 +1284,12 @@ function selectTier(el, price) {
 
 function toggleChip(el, group) {
   el.classList.toggle('selected');
+  if (group === 'shape') { var n = document.querySelectorAll('#shapeChips .chip.selected').length; document.getElementById('shapeSel').textContent = n ? 'เลือกแล้ว ' + n + ' ทรง ▾' : 'เลือก ▾'; }
   updateSummary();
+}
+function toggleShapes() {
+  var b = document.getElementById('shapeBody'), t = document.getElementById('shapeToggle');
+  b.hidden = !b.hidden; t.setAttribute('aria-expanded', !b.hidden);
 }
 
 function getTotalQty() {
@@ -1290,7 +1301,7 @@ function getTotalQty() {
 ['sizeS','sizeM','sizeL'].forEach(function(id){
   document.getElementById(id).addEventListener('input', updateSummary);
 });
-loadGal();
+SnailGal.load();
 
 function updateSummary() {
   if (!document.getElementById('typeSum')) return;
@@ -1302,6 +1313,8 @@ function updateSummary() {
   if (!c.qty) ts.appendChild(document.createElement('div')).textContent = 'ใส่จำนวนอย่างน้อย 1 ราคา ระบบคิดยอดให้ทันที';
   c.lines.forEach(function (l) { var d = document.createElement('div'); d.appendChild(document.createElement('span')).textContent = l.t; d.appendChild(document.createElement('span')).textContent = money(l.v); ts.appendChild(d); });
   if (c.qty) { var d = document.createElement('div'); d.className = 'tot'; d.appendChild(document.createElement('span')).textContent = 'รวม ' + c.qty + ' ชุด (ยังไม่รวมค่าส่ง)'; d.appendChild(document.createElement('span')).textContent = '฿' + money(c.total); ts.appendChild(d); }
+  var nLike = likedPaths().length;
+  if (nLike) ts.appendChild(el('div', 'tq-likes', '♥ รูปที่ชอบ ' + nLike + ' รูป · ส่งไปพร้อมใบสั่ง'));
   if (c.n > 0 && c.n < 50) ts.appendChild(document.createElement('div')).textContent = '💡 งาน 39฿ อีก ' + (50 - c.n) + ' ชุด ได้เรท ฿35';
   else if (c.n >= 50 && c.n < 100) ts.appendChild(document.createElement('div')).textContent = '💡 งาน 39฿ อีก ' + (100 - c.n) + ' ชุด ได้เรท ฿33';
   document.getElementById('ruleBox').textContent = '📌 งานคละตามใบสั่ง ร้านขอปรับเปลี่ยนแบบได้ไม่เกิน 5% ของจำนวน' + (c.qty ? ' (' + c.qty + ' ชุด = ไม่เกิน ' + c.swap + ' ชุด)' : '') + ' · แอดมินถ่ายรูปงานให้ดูก่อนส่งทุกครั้ง';
@@ -1362,7 +1375,7 @@ function submitOrder() {
     if(ok) showFieldErr('cAddr','กรุณากรอกที่อยู่จัดส่งให้ครบ'); ok=false;
   }
   if (!ok) return;
-  if (qty===0) { alert('กรุณาใส่จำนวนงานที่ขั้น 4 ค่ะ'); document.getElementById('card-style').scrollIntoView({behavior:'smooth', block:'start'}); return; }
+  if (qty===0) { alert('กรุณาใส่จำนวนงานที่ขั้น 2 ค่ะ'); document.getElementById('card-style').scrollIntoView({behavior:'smooth', block:'start'}); return; }
   if (getTotalQty() !== qty) { alert('จำนวนไซส์รวม (' + getTotalQty() + ' ชุด) ไม่ตรงกับจำนวนงาน (' + qty + ' ชุด) ค่ะ'); document.getElementById('card-size').scrollIntoView({behavior:'smooth', block:'start'}); return; }
 
   var shapes = Array.from(document.querySelectorAll('#shapeChips .chip.selected')).map(function(c){return c.dataset.name || c.textContent;});
@@ -1371,6 +1384,10 @@ function submitOrder() {
   var likeCats = [];
   ['normal', 'paint'].forEach(function (t) { if (tierOn(t)) for (var cn in LIKE_CATS[t]) if (LIKE_CATS[t][cn]) likeCats.push({ tier: t, name: cn }); });
   var sz = { s: parseInt(document.getElementById('sizeS').value)||0, m: parseInt(document.getElementById('sizeM').value)||0, l: parseInt(document.getElementById('sizeL').value)||0 };
+  sModal({ title: 'ยืนยันส่งใบสั่ง', lines: RULES, sum: 'รวม ' + qty + ' ชุด · ประมาณ ฿' + c.total.toLocaleString('th-TH') + ' (ยังไม่รวมค่าส่ง)' + (imgs.length ? ' · ♥ ' + imgs.length + ' รูป' : ''),
+    ok: 'ยืนยัน ส่งใบสั่ง', cancel: 'กลับไปแก้' }).then(function (ok) { if (ok) send(); });
+
+  function send() {
   var btn = document.getElementById('btnSubmit'), btnText = btn.textContent;
   btn.disabled = true; btn.textContent = 'กำลังส่ง…';
 
@@ -1424,35 +1441,15 @@ function submitOrder() {
 
     document.getElementById('mainForm').style.display='none';
     document.getElementById('successScreen').style.display='block';
-    window.scrollTo(0,0);
+    window.scrollTo(0, document.getElementById('ptabs').offsetTop);
+  }
   }
 }
 
 updateSummary();
 
-function toggleOrderForm() {
-  var form = document.getElementById('mainForm');
-  var icon = document.getElementById('orderToggleIcon');
-  var isOpen = form.style.display !== 'none';
-  if (isOpen) {
-    form.style.display = 'none';
-    icon.classList.remove('open');
-  } else {
-    form.style.display = 'block';
-    icon.classList.add('open');
-    setTimeout(function(){ document.getElementById('order').scrollIntoView({behavior:'smooth', block:'start'}); }, 50);
-  }
-}
-
-// hero CTA "สั่งเลย" เปิดฟอร์มด้วย
-document.querySelector('.hero-cta').addEventListener('click', function(e){
-  e.preventDefault();
-  var form = document.getElementById('mainForm');
-  var icon = document.getElementById('orderToggleIcon');
-  form.style.display = 'block';
-  icon.classList.add('open');
-  setTimeout(function(){ document.getElementById('order').scrollIntoView({behavior:'smooth', block:'start'}); }, 50);
-});
+// ปุ่ม "สั่งเลย" บนหัว → แท็บกรอกใบสั่ง
+document.querySelector('.hero-cta').addEventListener('click', function (e) { e.preventDefault(); goTab('order'); });
 </script>
 <div class="shape-modal" id="shapeModal" onclick="if(event.target===this)closeShapeModal()">
   <div class="shape-modal-inner shape-preview open" id="shapeModalBody"></div>
