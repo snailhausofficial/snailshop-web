@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ผลงาน — Snail Shop</title>
+<meta name="description" content="ผลงานเล็บ Handmade จริงจาก Snail Shop · ราคาส่ง 39 · 45 · 69 บาท ไม่มีขั้นต่ำ">
+<style>
+  :root { --accent: #b5006e; --bg: #fff7fa; --border: #f0d0e0; --text: #1a1a2e; --muted: #8a6070; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Sarabun', 'Noto Sans Thai', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  .top { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px max(14px, calc((100% - 640px) / 2)); background: rgba(255,247,250,.96); border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .top a { color: var(--accent); text-decoration: none; font-size: 13px; font-weight: 700; padding: 6px 12px; border: 1.5px solid var(--border); border-radius: 20px; background: #fff; }
+  .top h1 { font-size: 17px; font-weight: 900; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 16px 14px 40px; }
+  .sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.6; }
+  .cta { display: block; text-align: center; margin-top: 18px; background: var(--accent); color: #fff; text-decoration: none; border-radius: 14px;
+    padding: 15px; font-size: 16px; font-weight: 900; box-shadow: 0 4px 16px rgba(181,0,110,.25); }
+  .cta2 { display: block; text-align: center; margin-top: 10px; color: var(--accent); font-size: 13px; }
+</style>
+<!-- หลังบ้าน: เปิด/ปิดหน้าและส่วนต่างๆ · แก้ที่ order.snailshop.org/staff → อื่นๆ → 🌐 เว็บไซต์ (ตาราง site_settings) -->
+<style>
+  html.cfg-wait body { visibility: hidden; }
+  .cfg-off { display: none !important; }
+  #cfgClosed { position: fixed; inset: 0; z-index: 10000; background: #FDECD8; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; padding: 24px; font-family: 'Itim','Noto Sans Thai',sans-serif; color: #3D2030; }
+  #cfgClosed h2 { color: #B5006E; font-weight: 400; font-size: 30px; margin: 0 0 12px; }
+  #cfgClosed p { font-size: 17px; line-height: 1.7; max-width: 380px; margin: 0; }
+  #cfgClosed .cfg-btn { margin-top: 24px; background: #B5006E; color: #fff; text-decoration: none; padding: 13px 30px; border-radius: 14px; font-size: 17px; }
+  #cfgClosed .cfg-home { position: absolute; top: 16px; left: 16px; color: #B5006E; text-decoration: none; padding: 6px 14px; border: 1.5px solid #FFB6C1; border-radius: 20px; background: #fff7fa; }
+</style>
+<script>
+(function () {
+  var PAGE = 'page_reseller', URL = 'https://aerkekwwzykppjwpdhvh.supabase.co/rest/v1/site_settings?select=key,is_on,msg', ANON = 'sb_publishable_bVSZ-bCC_C-Sd34KvVwe0Q_Z7a7JNaw', KEY = 'snail_cfg', root = document.documentElement, cached = null;
+  try { cached = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (!cached) root.classList.add('cfg-wait');
+  var reveal = function () { root.classList.remove('cfg-wait'); };
+  setTimeout(reveal, 2500);                        // Google ช้าเกิน = เปิดหน้าตามปกติ
+  function isOff(c, k) { return c && c[k] && c[k].on === false; }
+  function apply(c) {
+    var old = document.getElementById('cfgClosed');
+    if (isOff(c, PAGE)) {
+      if (!old) {
+        old = document.createElement('div'); old.id = 'cfgClosed'; old.setAttribute('role', 'alert');
+        old.innerHTML = "<a href=\"../\" class=\"cfg-home\">← หน้าแรก</a><h2>ขอปิดปรับปรุงสักครู่</h2><p></p><a class=\"cfg-btn\" href=\"https://line.me/R/ti/p/@snailshop\" target=\"_blank\" rel=\"noopener\">ทัก LINE @snailshop</a>";
+        document.body.appendChild(old);
+      }
+      old.querySelector('p').textContent = (c[PAGE].msg || 'ตอนนี้หน้านี้ปิดชั่วคราว ติดต่อเราได้ทาง LINE');
+      document.body.style.overflow = 'hidden';
+    } else if (old) { old.remove(); document.body.style.overflow = ''; }
+    document.querySelectorAll('[data-cfg]').forEach(function (el) {
+      var keys = el.getAttribute('data-cfg').split(',');
+      var off = keys.every(function (k) { return isOff(c, k.trim()); });   // หลาย key = ปิดเมื่อปิดครบทุกอัน
+      el.classList.toggle('cfg-off', off);
+    });
+    if (typeof window.onCfgApplied === 'function') window.onCfgApplied(c);
+  }
+  function whenReady(fn) { document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn(); }
+  if (cached) whenReady(function () { apply(cached); });
+  fetch(URL, { headers: { apikey: ANON } }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (rows) {
+    var c = {}; rows.forEach(function (x) { c[x.key] = { on: x.is_on, msg: x.msg }; });
+    try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+    whenReady(function () { apply(c); reveal(); });
+  }).catch(reveal);
+})();
+</script>
+</head>
+<body>
+<header class="top"><a href="../" aria-label="กลับหน้าแรก Snail Shop">← หน้าแรก</a><h1>ผลงาน Snail Shop</h1><span style="width:70px"></span></header>
+<main class="wrap">
+  <p class="sub">งานจริงแบ่งตาม 3 ราคาส่ง · แตะหมวดเพื่อกรอง · ปัดรูปใหญ่ดูรูปถัดไป · แตะรูปเพื่อดูเต็มจอ</p>
+  <div id="galMount"></div>
+  <a class="cta" href="../reseller/?tab=order">ถูกใจแล้ว → สั่งเรทส่ง</a>
+  <a class="cta2" href="../reseller/">ดูตารางราคา · ทรง · วิธีวัดหน้าเล็บ</a>
+</main>
+<script src="../gallery.js"></script>
+<script>
+window.onCfgApplied = function () { SnailGal.refresh(); };
+SnailGal.mount(document.getElementById('galMount'));
+SnailGal.load();
+</script>
+</body>
+</html>
