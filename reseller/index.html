@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reseller Program — Snail Shop</title>
+<style>
+  :root {
+    --accent: #b5006e;
+    --accent-soft: #ff8fa3;
+    --bg: #fff7fa;
+    --card: #ffffff;
+    --border: #f0d0e0;
+    --text: #1a1a2e;
+    --muted: #8a6070;
+    --radius: 14px;
+    --green: #27ae60;
+    --shadow: 0 2px 16px rgba(181,0,110,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Sarabun', 'Noto Sans Thai', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ══════════════════════════════
+     HERO — น้ำเงินทอง
+  ══════════════════════════════ */
+  .hero {
+    background: linear-gradient(160deg, #1a237e 0%, #283593 60%, #1565c0 100%);
+    color: #fff;
+    padding: clamp(40px,8vw,72px) clamp(20px,6vw,48px) clamp(32px,6vw,56px);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 30%, rgba(255,215,0,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1.5px solid rgba(255,215,0,0.6);
+    border-radius: 20px;
+    padding: 5px 16px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #ffd700;
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 7vw, 52px);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .hero h1 span { color: #ffd700; display: block; }
+  .hero-sub {
+    font-size: clamp(14px, 3.5vw, 17px);
+    opacity: 0.85;
+    line-height: 1.6;
+    margin-top: 12px;
+    margin-bottom: 32px;
+  }
+  .hero-cta {
+    display: inline-block;
+    background: #ffd700;
+    color: #1a237e;
+    padding: 14px 36px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 900;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 20px rgba(255,215,0,0.4);
+  }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,215,0,0.5); }
+
+  /* ══════════════════════════════
+     BENEFIT BAR
+  ══════════════════════════════ */
+  .benefit-bar {
+    background: #ffd700;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: center;
+    gap: clamp(16px, 4vw, 48px);
+    flex-wrap: wrap;
+  }
+  .benefit-item {
+    font-size: 13px;
+    font-weight: 800;
+    color: #1a237e;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .benefit-item .check {
+    background: #1a237e;
+    color: #ffd700;
+    border-radius: 4px;
+    width: 18px; height: 18px;
+    font-size: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* ══════════════════════════════
+     PRICING TABLE
+  ══════════════════════════════ */
+  .section {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: clamp(24px,5vw,40px) clamp(16px,5vw,32px);
+  }
+  .section-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--text);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .price-table { width: 100%; border-collapse: collapse; }
+  .price-table th {
+    background: #f0f0f8;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #1a237e;
+    text-align: left;
+    border-bottom: 2px solid #dde;
+  }
+  .price-table th:not(:first-child) { text-align: center; }
+  .price-table td {
+    padding: 14px;
+    font-size: 14px;
+    border-bottom: 1px solid #f0e8f0;
+    color: var(--text);
+  }
+  .price-table td:not(:first-child) { text-align: center; }
+  .price-table tr:last-child td { border-bottom: none; }
+  .price-big { font-size: 22px; font-weight: 900; color: #1a237e; }
+  .save-badge {
+    display: inline-block;
+    background: #e8f5e9;
+    color: #27ae60;
+    border-radius: 20px;
+    padding: 2px 10px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .best-badge {
+    display: inline-block;
+    background: #ffd700;
+    color: #1a237e;
+    border-radius: 20px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 900;
+    margin-left: 4px;
+  }
+
+  /* ══════════════════════════════
+     SHAPE + SIZE INFO
+  ══════════════════════════════ */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .info-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .info-card-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .info-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .info-tag {
+    background: #f9f0f8;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 12px;
+    color: var(--text);
+  }
+
+  /* ══════════════════════════════
+     ORDER SECTION DIVIDER
+  ══════════════════════════════ */
+  .order-divider {
+    background: linear-gradient(135deg, #1a237e, #283593);
+    color: #fff;
+    text-align: center;
+    padding: 28px 20px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .order-divider:hover { background: linear-gradient(135deg, #283593, #1565c0); }
+  .order-divider h2 {
+    font-size: clamp(20px, 5vw, 28px);
+    font-weight: 900;
+    margin-bottom: 6px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .order-divider p {
+    font-size: 14px;
+    opacity: 0.8;
+  }
+  .order-toggle-icon {
+    display: inline-block;
+    transition: transform 0.3s;
+    font-style: normal;
+  }
+  .order-toggle-icon.open { transform: rotate(180deg); }
+
+  /* ══════════════════════════════
+     ORDER FORM STYLES
+  ══════════════════════════════ */
+  .form-wrap {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card-title .step-num {
+    background: var(--accent);
+    color: #fff;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    font-size: 11px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .toggle-row { display: flex; gap: 10px; margin-bottom: 14px; }
+  .toggle-btn {
+    flex: 1; padding: 10px;
+    border: 2px solid var(--border); border-radius: 10px;
+    background: #fff; font-size: 14px; font-weight: 700;
+    color: var(--muted); cursor: pointer; text-align: center;
+    transition: all 0.18s;
+  }
+  .toggle-btn.active { border-color: var(--accent); background: #fff0f8; color: var(--accent); }
+  .tier-row { display: flex; flex-direction: column; gap: 8px; }
+  .tier-card {
+    border: 2px solid var(--border); border-radius: 10px;
+    padding: 12px 14px; cursor: pointer; transition: all 0.18s;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .tier-card.selected { border-color: var(--accent); background: #fff0f8; }
+  .tier-card input[type="radio"] { display: none; }
+  .tier-left .tier-qty { font-size: 15px; font-weight: 800; color: var(--text); }
+  .tier-left .tier-note { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .tier-price { font-size: 20px; font-weight: 900; color: var(--accent); }
+  .tier-unit { font-size: 11px; color: var(--muted); text-align: right; }
+  .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 7px 14px; border: 1.5px solid var(--border); border-radius: 20px;
+    font-size: 13px; cursor: pointer; background: #fff; color: var(--text);
+    transition: all 0.15s; user-select: none;
+  }
+  .chip.selected { border-color: var(--accent); background: #fff0f8; color: var(--accent); font-weight: 700; }
+  .tier-tab {
+    padding: 6px 18px; border-radius: 20px; border: 1.5px solid var(--border);
+    background: #fff; color: var(--muted); font-size: 13px; cursor: pointer;
+    font-family: inherit; transition: all .15s;
+  }
+  .tier-tab.active { border-color: var(--accent); background: var(--accent); color: #fff; font-weight: 700; }
+  .tier-example-wrap { margin-bottom: 10px; }
+  .tier-example-ph {
+    border: 1.5px dashed var(--border); border-radius: 10px;
+    background: #fdf5f9; color: var(--muted); font-size: 12px;
+    text-align: center; padding: 24px 12px; line-height: 1.6;
+  }
+  .size-row { display: flex; gap: 10px; align-items: flex-start; }
+  .size-box { flex: 1; }
+  .size-label { font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+  .size-input {
+    width: 100%; border: 1.5px solid var(--border); border-radius: 8px;
+    padding: 8px 10px; font-size: 15px; text-align: center;
+    color: var(--text); background: #fff; font-family: inherit;
+  }
+  .size-input:focus { outline: none; border-color: var(--accent); }
+  .size-hint { font-size: 11px; color: var(--muted); margin-top: 3px; text-align: center; }
+  .note-input {
+    width: 100%; border: 1.5px solid var(--border); border-radius: 8px;
+    padding: 10px 12px; font-size: 14px; color: var(--text);
+    font-family: inherit; resize: vertical; min-height: 72px;
+  }
+  .note-input:focus { outline: none; border-color: var(--accent); }
+  .field-row { margin-bottom: 10px; }
+  .field-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .field-input {
+    width: 100%; border: 1.5px solid var(--border); border-radius: 8px;
+    padding: 10px 12px; font-size: 15px; color: var(--text);
+    font-family: inherit; background: #fff;
+  }
+  .field-input:focus { outline: none; border-color: var(--accent); }
+  .field-err { font-size: 11px; color: #e74c3c; margin-top: 3px; }
+  .summary-box {
+    background: linear-gradient(135deg, #fff0f8, #fff7fa);
+    border: 2px solid var(--accent-soft); border-radius: var(--radius);
+    padding: 16px; margin-bottom: 14px;
+  }
+  .summary-row {
+    display: flex; justify-content: space-between;
+    font-size: 14px; padding: 4px 0;
+    border-bottom: 1px solid #fce0ee;
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-row .label { color: var(--muted); }
+  .summary-row .value { font-weight: 700; color: var(--text); }
+  .summary-total {
+    display: flex; justify-content: space-between;
+    font-size: 18px; font-weight: 900;
+    padding-top: 10px; margin-top: 6px;
+    border-top: 2px solid var(--accent-soft); color: var(--accent);
+  }
+  .qr-area { text-align: center; padding: 10px 0 6px; }
+  .bank-info { font-size: 13px; color: var(--text); line-height: 1.8; text-align: center; }
+  .bank-info strong { color: var(--accent); }
+  .slip-label {
+    display: block; border: 2px dashed var(--accent-soft); border-radius: 10px;
+    padding: 20px; text-align: center; cursor: pointer; transition: border-color 0.2s;
+  }
+  .slip-label:hover { border-color: var(--accent); }
+  .slip-preview { margin-top: 10px; }
+  .slip-preview img { max-width: 100%; border-radius: 8px; border: 1px solid var(--border); }
+  .btn-submit {
+    width: 100%; background: #1a237e; color: #ffd700;
+    border: none; border-radius: var(--radius);
+    padding: 16px; font-size: 16px; font-weight: 900;
+    cursor: pointer; letter-spacing: 0.5px;
+    transition: background 0.2s, transform 0.1s; font-family: inherit;
+    box-shadow: 0 4px 16px rgba(26,35,126,0.25);
+  }
+  .btn-submit:active { transform: scale(0.98); }
+  .btn-submit:hover { background: #283593; }
+  .notice {
+    font-size: 12px; color: var(--muted);
+    background: #fffbf2; border-left: 3px solid #f0a500;
+    border-radius: 0 8px 8px 0; padding: 8px 10px; margin-top: 10px; line-height: 1.6;
+  }
+  .section-pick { display: block; }
+  .section-mix { display: none; }
+
+  /* ── pick mode CTA ── */
+  .pick-cta-wrap {
+    display: none;
+    margin: 14px 0 4px;
+  }
+  .pick-cta-btn {
+    display: block; width: 100%;
+    background: linear-gradient(135deg, var(--accent) 0%, #e0006e 100%);
+    color: #fff; border: none; border-radius: var(--radius);
+    padding: 18px 16px; font-size: 17px; font-weight: 900;
+    cursor: pointer; font-family: inherit; letter-spacing: 0.3px;
+    box-shadow: 0 4px 18px rgba(181,0,110,0.28);
+    transition: transform 0.1s, box-shadow 0.15s;
+    text-align: center; text-decoration: none;
+  }
+  .pick-cta-btn:active { transform: scale(0.97); }
+  .pick-cta-hint {
+    text-align: center; font-size: 12px; color: var(--muted);
+    margin-top: 8px; line-height: 1.6;
+  }
+
+  /* ── shape preview ── */
+  .shape-hint { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+  .info-tag.tap { cursor: pointer; transition: border-color .15s, background .15s; }
+  .info-tag.tap:hover, .info-tag.tap:active { border-color: var(--accent); background: #fff0f8; }
+  .shape-preview {
+    display: none; margin-top: 12px;
+    background: #1c1418; border-radius: 14px; overflow: hidden; color: #fff;
+  }
+  .shape-preview.open { display: block; }
+  .sp-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 0; }
+  .sp-name { font-size: 16px; font-weight: 800; }
+  .sp-close { background: none; border: none; color: #bbb; font-size: 20px; cursor: pointer; padding: 2px 6px; font-family: inherit; }
+  .sp-top { display: flex; gap: 12px; align-items: center; padding: 12px 14px 4px; }
+  .sp-box {
+    width: 84px; height: 60px; flex-shrink: 0; border-radius: 8px;
+    border: 2px solid rgba(255,255,255,.35); background: rgba(255,255,255,.06);
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; padding: 8px 7px; align-items: end;
+  }
+  .sp-box i { display: block; background: rgba(255,255,255,.55); border-radius: 6px 6px 2px 2px; height: 70%; }
+  .sp-desc { font-size: 13px; line-height: 1.6; }
+  .sp-desc small { display: block; color: #bbb; font-size: 11px; }
+  .sp-photo { display: block; width: 100%; height: auto; }
+  .sp-row {
+    display: flex; justify-content: center; align-items: flex-end; gap: 10px;
+    padding: 18px 10px 6px;
+  }
+  .sp-tip { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .sp-nail {
+    width: 30px; height: 46px;
+    background: linear-gradient(170deg, rgba(255,255,255,.55), rgba(255,255,255,.18));
+    border: 1px solid rgba(255,255,255,.5);
+  }
+  .sp-num { font-size: 11px; color: #ddd; font-weight: 700; }
+  .sp-mm { font-size: 10px; color: #aaa; }
+  .sp-foot { font-size: 11px; color: #aaa; text-align: center; padding: 4px 14px 14px; }
+  /* ทรงเล็บ */
+  .sp-nail.round    { border-radius: 50% 50% 6px 6px / 40% 40% 6px 6px; height: 36px; }
+  .sp-nail.oval     { border-radius: 50% 50% 8px 8px / 60% 60% 8px 8px; height: 40px; }
+  .sp-nail.almond   { border-radius: 50% 50% 6px 6px / 75% 75% 6px 6px; height: 54px; }
+  .sp-nail.teardrop { border-radius: 50% 50% 6px 6px / 70% 70% 6px 6px; height: 46px; }
+  .sp-nail.square   { border-radius: 6px 6px 6px 6px; height: 46px; }
+  .sp-nail.ballerina{ clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%); border-radius: 0 0 6px 6px; height: 54px; }
+  .sp-nail.stiletto { clip-path: polygon(50% 0, 100% 45%, 100% 100%, 0 100%, 0 45%); height: 58px; }
+  .sp-nail.pointy   { clip-path: polygon(50% 0, 100% 50%, 100% 100%, 0 100%, 0 50%); height: 46px; }
+  .sp-nail.micro    { clip-path: polygon(50% 0, 100% 55%, 100% 100%, 0 100%, 0 55%); height: 34px; width: 24px; }
+  .sp-nail.toe      { border-radius: 8px 8px 4px 4px; height: 26px; width: 32px; }
+  .sp-tip:nth-child(1) .sp-nail { transform: scale(1.12); }
+  .sp-tip:nth-child(5) .sp-nail { transform: scale(.82); }
+  /* modal */
+  .shape-modal {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: rgba(20,10,16,.55); align-items: flex-end; justify-content: center; padding: 16px;
+  }
+  .shape-modal.open { display: flex; }
+  .shape-modal-inner { width: 100%; max-width: 420px; margin: 0 0 8px; }
+  @media (min-width: 600px) { .shape-modal { align-items: center; } }
+  .home-link {
+    position: relative; z-index: 2; display: block; width: max-content;
+    margin: calc(-1 * clamp(20px,5vw,48px)) 0 22px; color: #fff; text-decoration: none; font-size: 13px; font-weight: 700;
+    padding: 6px 14px; border: 1.5px solid rgba(255,255,255,.45); border-radius: 20px;
+    background: rgba(255,255,255,.08); transition: background .15s;
+  }
+  .home-link:hover { background: rgba(255,255,255,.2); }
+  /* วิธีวัด + hover */
+  .measure-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 12px; box-shadow: var(--shadow); }
+  .measure-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .measure-step svg { width: 100%; height: auto; background: #fff7fa; border-radius: 10px; display: block; }
+  .measure-step p { font-size: 12px; line-height: 1.5; color: var(--text); margin-top: 6px; }
+  .measure-note { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
+  .measure-link { display: inline-block; font-size: 12px; color: var(--accent); margin-top: 10px; }
+  @media (max-width: 420px) { .measure-steps { grid-template-columns: 1fr; } .measure-step { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: center; } .measure-step p { margin-top: 0; } }
+  .shape-pop { position: fixed; z-index: 998; width: 300px; pointer-events: none; margin: 0; box-shadow: 0 12px 32px rgba(0,0,0,.28); }
+  .sp-sizes { width: calc(100% - 28px); margin: 4px 14px 0; border-collapse: collapse; font-size: 11px; color: #ddd; }
+  .sp-sizes th, .sp-sizes td { padding: 3px 2px; text-align: center; border-top: 1px solid rgba(255,255,255,.1); }
+  .sp-sizes th { color: #999; font-weight: 400; }
+  .sp-sizes td:first-child { color: #ff9fb4; font-weight: 700; }
+
+  .success-screen {
+    display: none; text-align: center; padding: 40px 20px;
+  }
+  .success-screen .icon { font-size: 56px; margin-bottom: 12px; }
+  .success-screen h2 { font-size: 22px; color: var(--green); margin-bottom: 8px; }
+  .success-screen p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .success-screen .order-ref {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 10px; padding: 14px; margin: 16px 0;
+    font-size: 13px; text-align: left; line-height: 1.8;
+  }
+  .success-screen .btn-line {
+    display: inline-block; background: #06C755; color: #fff;
+    padding: 12px 28px; border-radius: 10px;
+    font-size: 15px; font-weight: 700; text-decoration: none; margin-top: 8px;
+  }
+
+  @media (max-width: 480px) {
+    .info-grid { grid-template-columns: 1fr; }
+    .hero-cta { padding: 13px 28px; font-size: 15px; }
+  }
+</style>
+<!-- หลังบ้าน: เปิด/ปิดหน้าและส่วนต่างๆ · แก้ที่ order.snailshop.org/staff → อื่นๆ → 🌐 เว็บไซต์ (ตาราง site_settings) -->
+<style>
+  html.cfg-wait body { visibility: hidden; }
+  .cfg-off { display: none !important; }
+  #cfgClosed { position: fixed; inset: 0; z-index: 10000; background: #FDECD8; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; padding: 24px; font-family: 'Itim','Noto Sans Thai',sans-serif; color: #3D2030; }
+  #cfgClosed h2 { color: #B5006E; font-weight: 400; font-size: 30px; margin: 0 0 12px; }
+  #cfgClosed p { font-size: 17px; line-height: 1.7; max-width: 380px; margin: 0; }
+  #cfgClosed .cfg-btn { margin-top: 24px; background: #B5006E; color: #fff; text-decoration: none; padding: 13px 30px; border-radius: 14px; font-size: 17px; }
+  #cfgClosed .cfg-home { position: absolute; top: 16px; left: 16px; color: #B5006E; text-decoration: none; padding: 6px 14px; border: 1.5px solid #FFB6C1; border-radius: 20px; background: #fff7fa; }
+</style>
+<script>
+(function () {
+  var PAGE = 'page_reseller', URL = 'https://aerkekwwzykppjwpdhvh.supabase.co/rest/v1/site_settings?select=key,is_on,msg', ANON = 'sb_publishable_bVSZ-bCC_C-Sd34KvVwe0Q_Z7a7JNaw', KEY = 'snail_cfg', root = document.documentElement, cached = null;
+  try { cached = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (!cached) root.classList.add('cfg-wait');
+  var reveal = function () { root.classList.remove('cfg-wait'); };
+  setTimeout(reveal, 2500);                        // Google ช้าเกิน = เปิดหน้าตามปกติ
+  function isOff(c, k) { return c && c[k] && c[k].on === false; }
+  function apply(c) {
+    var old = document.getElementById('cfgClosed');
+    if (isOff(c, PAGE)) {
+      if (!old) {
+        old = document.createElement('div'); old.id = 'cfgClosed'; old.setAttribute('role', 'alert');
+        old.innerHTML = "<a href=\"../\" class=\"cfg-home\">← หน้าแรก</a><h2>ขอปิดปรับปรุงสักครู่</h2><p></p><a class=\"cfg-btn\" href=\"https://line.me/R/ti/p/@snailshop\" target=\"_blank\" rel=\"noopener\">ทัก LINE @snailshop</a>";
+        document.body.appendChild(old);
+      }
+      old.querySelector('p').textContent = (c[PAGE].msg || 'ตอนนี้หน้านี้ปิดชั่วคราว ติดต่อเราได้ทาง LINE');
+      document.body.style.overflow = 'hidden';
+    } else if (old) { old.remove(); document.body.style.overflow = ''; }
+    document.querySelectorAll('[data-cfg]').forEach(function (el) {
+      var keys = el.getAttribute('data-cfg').split(',');
+      var off = keys.every(function (k) { return isOff(c, k.trim()); });   // หลาย key = ปิดเมื่อปิดครบทุกอัน
+      el.classList.toggle('cfg-off', off);
+    });
+    if (typeof window.onCfgApplied === 'function') window.onCfgApplied(c);
+  }
+  function whenReady(fn) { document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn(); }
+  if (cached) whenReady(function () { apply(cached); });
+  fetch(URL, { headers: { apikey: ANON } }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (rows) {
+    var c = {}; rows.forEach(function (x) { c[x.key] = { on: x.is_on, msg: x.msg }; });
+    try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+    whenReady(function () { apply(c); reveal(); });
+  }).catch(reveal);
+})();
+</script>
+<script>
+window.onCfgApplied = function () {   // ถ้าปิดราคาธรรมดา ให้เปิดแท็บเพ้นท์/Y2K แทน
+  var n = document.getElementById('tabNormal'), p = document.getElementById('tabPremium');
+  if (n.classList.contains('cfg-off') && !p.classList.contains('cfg-off') && !p.classList.contains('active')) switchTier('premium');
+  if (p.classList.contains('cfg-off') && !n.classList.contains('cfg-off') && !n.classList.contains('active')) switchTier('normal');
+};
+</script>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     HERO SECTION
+══════════════════════════════ -->
+<section class="hero">
+  <a href="../" class="home-link" aria-label="กลับหน้าแรก Snail Shop">← หน้าแรก</a>
+  <div class="hero-badge">✦ SNAIL RESELLER PROGRAM ✦</div>
+  <h1>ซื้อเรทส่ง<span>ขายได้ทุกช่องทาง</span></h1>
+  <p class="hero-sub">เล็บ Handmade คุณภาพดี — ซื้อราคาส่ง เอาไปขาย<br>ในราคาของคุณเอง ไม่มีข้อผูกมัด</p>
+  <a href="#order" class="hero-cta">สั่งเลย →</a>
+</section>
+
+<!-- BENEFIT BAR -->
+<div class="benefit-bar">
+  <div class="benefit-item"><div class="check">✓</div> ไม่มีค่าสมัคร</div>
+  <div class="benefit-item"><div class="check">✓</div> ไม่มีขั้นต่ำ/เดือน</div>
+  <div class="benefit-item"><div class="check">✓</div> เลือกแบบเองได้</div>
+</div>
+
+<!-- PRICING TABLE -->
+<div class="section">
+  <div class="section-title">💰 ราคาเรทส่ง</div>
+
+  <!-- Tier tabs -->
+  <div style="display:flex;gap:8px;margin-bottom:12px;">
+    <button class="tier-tab active" id="tabNormal" data-cfg="price_normal" onclick="switchTier('normal')">ธรรมดา</button>
+    <button class="tier-tab" id="tabPremium" data-cfg="price_paint,price_y2k" onclick="switchTier('premium')">เพ้นท์ / Y2K</button>
+  </div>
+
+  <!-- ธรรมดา -->
+  <div id="tierNormal" data-cfg="price_normal">
+    <div class="tier-example-wrap">
+      <div class="tier-example-ph">รูปตัวอย่างงานธรรมดา<br><small>(เพิ่มทีหลัง)</small></div>
+    </div>
+    <table class="price-table">
+      <thead><tr><th>จำนวน</th><th>ราคา/ชุด</th><th>ประหยัด</th></tr></thead>
+      <tbody>
+        <tr><td>ซื้อทั่วไป</td><td><span class="price-big">฿39</span></td><td>—</td></tr>
+        <tr><td>50 ชุดขึ้นไป</td><td><span class="price-big">฿35</span></td><td><span class="save-badge">ประหยัด ฿4/ชุด</span></td></tr>
+        <tr><td>100 ชุดขึ้นไป <span class="best-badge">Best</span></td><td><span class="price-big">฿33</span></td><td><span class="save-badge">ประหยัด ฿6/ชุด</span></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:11px;color:var(--muted);margin-top:8px;">สไตล์ทั่วไป เช่น หวานๆ แฟรช อลัง ลูกแก้ว เรียบหรู</p>
+  </div>
+
+  <!-- เพ้นท์ / Y2K -->
+  <div id="tierPremium" data-cfg="price_paint,price_y2k" style="display:none;">
+    <div class="tier-example-wrap">
+      <div class="tier-example-ph">รูปตัวอย่างงานเพ้นท์ / Y2K<br><small>(เพิ่มทีหลัง)</small></div>
+    </div>
+    <table class="price-table">
+      <thead><tr><th>สไตล์</th><th>ราคา/ชุด</th><th>หมายเหตุ</th></tr></thead>
+      <tbody>
+        <tr data-cfg="price_paint"><td>เพ้นท์ / อะไหล่การ์ตูน</td><td><span class="price-big">฿45</span></td><td>—</td></tr>
+        <tr data-cfg="price_y2k"><td>Y2K เต็มรูปแบบ <span class="best-badge">Special</span></td><td><span class="price-big">฿69</span></td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:11px;color:var(--muted);margin-top:8px;">* ราคาคงที่ ไม่มีส่วนลดตามจำนวน เนื่องจากงานละเอียด</p>
+  </div>
+
+  <p style="font-size:11px;color:var(--muted);margin-top:10px;">📦 ค่าส่งเหมา <strong>45 บาท</strong> / ออร์เดอร์ &nbsp;·&nbsp; ส่งพิเศษคิดตามจริง</p>
+
+  <!-- INFO CARDS -->
+  <div class="info-grid" style="margin-top:24px;">
+    <div class="info-card">
+      <div class="info-card-title">ทรงที่มี (10 ทรง)</div>
+      <div class="info-tags" id="shapeInfoTags"></div>
+      <div class="shape-hint" style="margin-top:8px;">แตะหรือชี้ที่ชื่อทรงเพื่อดูรูปและขนาด</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-title">ไซส์</div>
+      <div class="info-tags">
+        <span class="info-tag">S <small style="color:var(--muted)">(น้อย)</small></span>
+        <span class="info-tag" style="border-color:var(--accent);color:var(--accent);font-weight:700;">M หลัก</span>
+        <span class="info-tag">L <small style="color:var(--muted)">(น้อย)</small></span>
+      </div>
+      <p style="font-size:11px;color:var(--muted);margin-top:8px;">S+L รวมกันไม่เกิน 40 ชุด/ออร์เดอร์</p>
+    </div>
+  </div>
+
+  <!-- วิธีวัดเล็บ -->
+  <div class="measure-card" id="measure">
+    <div class="info-card-title">วิธีวัดหน้าเล็บ</div>
+    <div class="measure-steps">
+      <div class="measure-step"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M38 100 V44 a22 22 0 0 1 44 0 V100" fill="#FDECD8" stroke="#3D2030" stroke-width="2"/><rect x="45" y="28" width="30" height="34" rx="9" fill="#fff" stroke="#3D2030" stroke-width="1.5"/><rect x="30" y="38" width="60" height="16" rx="2" fill="#FFD6E7" fill-opacity=".85" stroke="#FF8FA3" stroke-width="1.5"/></svg><p><b>1.</b> แปะเทปใสทับเล็บนิ้วโป้ง</p></div>
+      <div class="measure-step"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M38 100 V44 a22 22 0 0 1 44 0 V100" fill="#FDECD8" stroke="#3D2030" stroke-width="2"/><rect x="45" y="28" width="30" height="34" rx="9" fill="#fff" stroke="#3D2030" stroke-width="1.5"/><rect x="30" y="38" width="60" height="16" rx="2" fill="#FFD6E7" fill-opacity=".85" stroke="#FF8FA3" stroke-width="1.5"/><line x1="45" y1="38" x2="45" y2="54" stroke="#B5006E" stroke-width="2.5"/><line x1="75" y1="38" x2="75" y2="54" stroke="#B5006E" stroke-width="2.5"/><g transform="rotate(-35 96 22)"><rect x="80" y="18" width="34" height="8" rx="2" fill="#3D2030"/><path d="M80 18 l-6 4 6 4z" fill="#3D2030"/></g></svg><p><b>2.</b> ใช้ปากกาขีดขอบซ้าย–ขวา ตรงที่เล็บกว้างที่สุด</p></div>
+      <div class="measure-step"><svg viewBox="0 0 120 100" aria-hidden="true"><rect x="22" y="28" width="76" height="16" rx="2" fill="#FFD6E7" stroke="#FF8FA3" stroke-width="1.5"/><line x1="44" y1="28" x2="44" y2="44" stroke="#B5006E" stroke-width="2.5"/><line x1="76" y1="28" x2="76" y2="44" stroke="#B5006E" stroke-width="2.5"/><rect x="8" y="52" width="104" height="26" rx="3" fill="#fff" stroke="#3D2030" stroke-width="1.5"/><line x1="12" y1="52" x2="12" y2="62" stroke="#3D2030" stroke-width="1"/><line x1="16" y1="52" x2="16" y2="57" stroke="#3D2030" stroke-width="1"/><line x1="20" y1="52" x2="20" y2="57" stroke="#3D2030" stroke-width="1"/><line x1="24" y1="52" x2="24" y2="57" stroke="#3D2030" stroke-width="1"/><line x1="28" y1="52" x2="28" y2="57" stroke="#3D2030" stroke-width="1"/><line x1="32" y1="52" x2="32" y2="62" stroke="#3D2030" stroke-width="1"/><line x1="36" y1="52" x2="36" y2="57" stroke="#3D2030" stroke-width="1"/><line x1="40" y1="52" x2="40" y2="57" stroke="#3D2030" stroke-width="1"/><line x1="44" y1="52" x2="44" y2="57" stroke="#3D2030" stroke-width="1"/><line x1="48" y1="52" x2="48" y2="57" stroke="#3D2030" stroke-width="1"/><line x1="52" y1="52" x2="52" y2="62" stroke="#3D2030" stroke-width="1"/><line x1="56" y1="52" x2="56" y2="57" stroke="#3D2030" stroke-width="1"/><line x1="60" y1="52" x2="60" y2="57" stroke="#3D2030" stroke-width="1"/><line x1="64" y1="52" x2="64" y2="57" stroke="#3D2030" stroke-width="1"/><line x1="68" y1="52" x2="68" y2="57" stroke="#3D2030" stroke-width="1"/><line x1="72" y1="52" x2="72" y2="62" stroke="#3D2030" stroke-width="1"/><line x1="76" y1="52" x2="76" y2="57" stroke="#3D2030" stroke-width="1"/><line x1="80" y1="52" x2="80" y2="57" stroke="#3D2030" stroke-width="1"/><line x1="84" y1="52" x2="84" y2="57" stroke="#3D2030" stroke-width="1"/><line x1="88" y1="52" x2="88" y2="57" stroke="#3D2030" stroke-width="1"/><line x1="92" y1="52" x2="92" y2="62" stroke="#3D2030" stroke-width="1"/><line x1="96" y1="52" x2="96" y2="57" stroke="#3D2030" stroke-width="1"/><line x1="100" y1="52" x2="100" y2="57" stroke="#3D2030" stroke-width="1"/><line x1="104" y1="52" x2="104" y2="57" stroke="#3D2030" stroke-width="1"/><line x1="108" y1="52" x2="108" y2="57" stroke="#3D2030" stroke-width="1"/><path d="M44 84 H76" stroke="#B5006E" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/><defs><marker id="a" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L6 3 L0 6z" fill="#B5006E"/></marker></defs><text x="60" y="95" text-anchor="middle" font-size="9" fill="#B5006E">กี่ mm?</text></svg><p><b>3.</b> แกะเทปออก วางบนไม้บรรทัด วัดระยะระหว่างสองขีด</p></div>
+    </div>
+    <p class="measure-note">ได้ตัวเลขแล้ว แตะหรือชี้ชื่อทรงเพื่อดูว่านิ้วโป้งของไซส์ไหนใกล้ที่สุด เน้นให้นิ้วโป้งพอดีก็พอ ถ้าต่างกันแค่ 0.5 มม. แทบไม่มีผลตอนใส่ ถ้าอยู่ระหว่างสองไซส์ เลือกไซส์ที่ใหญ่กว่าแล้วตะไบขอบลงได้</p>
+  </div>
+</div>
+
+<!-- ORDER DIVIDER — กดเพื่อเปิดฟอร์ม -->
+<div class="order-divider" id="order" onclick="toggleOrderForm()">
+  <h2>📋 กรอกใบสั่งออร์เดอร์ <i class="order-toggle-icon" id="orderToggleIcon">▼</i></h2>
+  <p>กดที่นี่เพื่อกรอกใบสั่ง — ทีมจะแจ้งราคาสุดท้ายก่อนให้โอนค่ะ</p>
+</div>
+
+<!-- ══════════════════════════════
+     ORDER FORM (ซ่อนไว้ก่อน)
+══════════════════════════════ -->
+<div class="form-wrap" id="mainForm" style="display:none;">
+
+  <!-- STEP 1 -->
+  <div class="card" style="margin-top:16px;">
+    <div class="card-title"><div class="step-num">1</div>รูปแบบการสั่ง</div>
+    <div class="toggle-row">
+      <div class="toggle-btn active" onclick="setMode('pick',this)" id="btn-pick">
+        เลือกงาน<br><small style="font-weight:400;font-size:11px;">มาเลือกเองในไลฟ์หรือที่ร้าน</small>
+      </div>
+      <div class="toggle-btn" onclick="setMode('mix',this)" id="btn-mix">
+        คละงาน<br><small style="font-weight:400;font-size:11px;">ราคาดีกว่า คละลาย</small>
+      </div>
+    </div>
+    <!-- Live info box — แสดงเฉพาะ mode pick -->
+    <div id="liveInfoBox" style="background:#fff8fb;border:1.5px solid #f0d0e0;border-radius:10px;padding:12px 14px;margin:10px 0 4px;font-size:12px;line-height:1.9;color:#555;">
+      <div style="font-weight:700;color:var(--accent);margin-bottom:4px;">📺 TikTok Live @snailshoplll</div>
+      <div>🕗 ไลฟ์ทุกวัน <strong>19.00 – เที่ยงคืน</strong></div>
+      <div>💎 งานพรีเมี่ยม / เพ้นท์ / Y2K — มาช่วงต้นไลฟ์ <strong>19.00+</strong></div>
+      <div>✨ งาน 39฿ — มาช่วง <strong>21.00+</strong> หรือรอทีมแจ้งว่า "งาน 39 ขึ้นแล้ว"</div>
+      <div style="margin-top:6px;padding-top:6px;border-top:1px solid #f0d0e0;">
+        <div style="font-weight:700;color:#444;margin-bottom:2px;">📋 เงื่อนไขเรทส่ง</div>
+        <div>เก็บครบจำนวนใน<strong>ไลฟ์เดียว</strong></div>
+        <div>⭐ 50 ชุด = <strong>35฿</strong>/ชุด &nbsp;·&nbsp; 100 ชุด = <strong>33฿</strong>/ชุด</div>
+        <div style="color:#e05080;">🚨 เฉพาะงาน 39฿ เท่านั้น ไม่รวมงานราคาอื่น</div>
+      </div>
+    </div>
+
+    <div class="section-pick" id="sec-pick">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">เลือกจำนวนชุด:</div>
+      <div class="tier-row">
+        <label class="tier-card selected" onclick="selectTier(this,39)">
+          <input type="radio" name="tier" value="39" checked>
+          <div class="tier-left"><div class="tier-qty">ชุดแรกเป็นต้นไป</div><div class="tier-note">ไม่มีขั้นต่ำ เลือกเองได้</div></div>
+          <div><div class="tier-price">39฿</div><div class="tier-unit">/ชุด</div></div>
+        </label>
+      </div>
+    </div>
+    <!-- pick mode CTA — แสดงเฉพาะ mode pick -->
+    <div class="pick-cta-wrap" id="pickCta">
+      <a href="https://line.me/R/ti/p/@snailshop" class="pick-cta-btn" target="_blank" rel="noopener">กรอกใบสั่งออเดอร์ทาง LINE</a>
+      <div class="pick-cta-hint">เลือกงานในไลฟ์หรือที่ร้าน แล้วทีมสรุปยอดให้ใน LINE ค่ะ</div>
+    </div>
+    <div class="section-mix" id="sec-mix">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">เลือกจำนวนชุด:</div>
+      <div class="tier-row" id="tierMix">
+        <label class="tier-card" onclick="selectTier(this,35)">
+          <input type="radio" name="tierMix" value="35">
+          <div class="tier-left"><div class="tier-qty">50 ชุด</div><div class="tier-note">คละลาย เลือกสไตล์ได้</div></div>
+          <div><div class="tier-price">35฿</div><div class="tier-unit">/ชุด</div></div>
+        </label>
+        <label class="tier-card" onclick="selectTier(this,33)">
+          <input type="radio" name="tierMix" value="33">
+          <div class="tier-left"><div class="tier-qty">100 ชุด</div><div class="tier-note">คละลาย เลือกสไตล์ได้</div></div>
+          <div><div class="tier-price">33฿</div><div class="tier-unit">/ชุด</div></div>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: ทรง -->
+  <div class="card section-pick" id="card-shape">
+    <div class="card-title"><div class="step-num">2</div>ทรงที่ต้องการ <span style="font-size:11px;font-weight:400;color:var(--muted);">(เลือกได้หลายทรง)</span></div>
+    <div class="shape-hint">แตะหรือชี้ที่ชื่อทรงเพื่อดูรูปและขนาด</div>
+    <div class="chip-wrap" id="shapeChips"></div>
+    <div class="shape-preview" id="shapeInline"></div>
+  </div>
+
+  <!-- STEP 3: ไซส์ -->
+  <div class="card" id="card-size">
+    <div class="card-title"><div class="step-num">3</div>ไซส์ที่ต้องการ</div>
+    <div class="size-row">
+      <div class="size-box">
+        <div class="size-label">ไซส์ S <small style="color:#e74c3c;">(มีน้อย)</small></div>
+        <input class="size-input" type="number" id="sizeS" min="0" value="0">
+        <div class="size-hint">ชุด</div>
+      </div>
+      <div class="size-box">
+        <div class="size-label">ไซส์ M <span style="color:var(--accent);font-weight:700;">★ หลัก</span></div>
+        <input class="size-input" type="number" id="sizeM" min="0" value="0" style="border-color:var(--accent-soft);">
+        <div class="size-hint">ชุด</div>
+      </div>
+      <div class="size-box">
+        <div class="size-label">ไซส์ L <small style="color:#e74c3c;">(มีน้อย)</small></div>
+        <input class="size-input" type="number" id="sizeL" min="0" value="0">
+        <div class="size-hint">ชุด</div>
+      </div>
+    </div>
+    <a href="#measure" class="measure-link">ไม่แน่ใจไซส์? ดูวิธีวัดหน้าเล็บ</a>
+    <div class="notice">S และ L มีจำนวนน้อยมาก — แนะนำสั่ง M เป็นหลักค่ะ · S+L รวมกันไม่เกิน 40 ชุด/ออร์เดอร์</div>
+  </div>
+
+  <!-- STEP 4: สไตล์ -->
+  <div class="card" id="card-style">
+    <div class="card-title"><div class="step-num">4</div>สไตล์ที่ชอบ <span style="font-size:11px;font-weight:400;color:var(--muted);">(เลือกได้หลายสไตล์)</span></div>
+    <div class="chip-wrap" id="styleChips">
+      <div class="chip" onclick="toggleChip(this,'style')">หวานๆ</div>
+      <div class="chip" onclick="toggleChip(this,'style')">แฟรช</div>
+      <div class="chip" onclick="toggleChip(this,'style')">อลัง</div>
+      <div class="chip" onclick="toggleChip(this,'style')">เพ้นท์</div>
+      <div class="chip" onclick="toggleChip(this,'style')">อะไหล่การ์ตูน</div>
+      <div class="chip" onclick="toggleChip(this,'style')">ลูกแก้ว</div>
+      <div class="chip" onclick="toggleChip(this,'style')">เจ้าสาว</div>
+      <div class="chip" onclick="toggleChip(this,'style')">เรียบหรู</div>
+    </div>
+    <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:12px;">
+      <div class="field-label" style="margin-bottom:6px;">จำนวนแต่ละสไตล์ <span style="color:var(--muted);font-size:11px;">(ถ้าต้องการระบุ)</span></div>
+      <textarea class="note-input" id="styleQtyNote" placeholder="เช่น หวานๆ 20 ชุด / อลัง 10 ชุด / เพ้นท์ 20 ชุด" style="min-height:56px;"></textarea>
+    </div>
+    <div style="margin-top:10px;">
+      <div class="field-label" style="margin-bottom:6px;">แนบรูปอ้างอิงสไตล์ <span style="color:var(--muted);font-size:11px;">(ถ้ามี)</span></div>
+      <label class="slip-label" for="styleRefPhoto" style="border-color:#e0d0ea;padding:14px;">
+        <div style="font-size:22px;margin-bottom:2px;">🖼️</div>
+        <div style="font-size:13px;color:var(--accent);font-weight:700;">เลือกรูปอ้างอิง</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px;">ถ่ายหรือเลือกจากคลังรูป</div>
+        <input type="file" id="styleRefPhoto" accept="image/*" multiple style="display:none;" onchange="previewStyleRef(this)">
+      </label>
+      <div id="styleRefPreview" style="display:none;margin-top:8px;">
+        <img id="styleRefImg" style="max-width:100%;border-radius:8px;border:1px solid var(--border);" alt="รูปอ้างอิง">
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;">📌 ทีมจะดูรูปนี้ประกอบ — บางสไตล์อาจมีราคาเพิ่มเติม ทีมจะแจ้งกลับก่อนค่ะ</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 5: หมายเหตุ -->
+  <div class="card" id="card-note">
+    <div class="card-title"><div class="step-num">5</div>หมายเหตุเพิ่มเติม <span style="font-size:11px;font-weight:400;color:var(--muted);">(ถ้ามี)</span></div>
+    <textarea class="note-input" id="noteField" placeholder="เช่น ขอสีพาสเทลเป็นหลัก / ไม่เอาสีดำ / ต้องการ tutorial ด้วย"></textarea>
+  </div>
+
+  <!-- STEP 6: ข้อมูลติดต่อ -->
+  <div class="card" id="card-contact">
+    <div class="card-title"><div class="step-num">6</div>ข้อมูลติดต่อ</div>
+    <div class="field-row">
+      <div class="field-label">ชื่อ-นามสกุล *</div>
+      <input class="field-input" type="text" id="cName" placeholder="เช่น สมหญิง ใจดี" maxlength="80">
+      <input type="text" id="cWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
+      <div class="field-err" id="errCName"></div>
+    </div>
+    <div class="field-row">
+      <div class="field-label">เบอร์โทรศัพท์ *</div>
+      <input class="field-input" type="tel" id="cPhone" placeholder="0xxxxxxxxx">
+      <div class="field-err" id="errCPhone"></div>
+    </div>
+    <div class="field-row">
+      <div class="field-label">LINE ID *</div>
+      <input class="field-input" type="text" id="cLine" placeholder="@line_id ของคุณ">
+      <div class="field-err" id="errCLine"></div>
+    </div>
+    <div class="field-row">
+      <div class="field-label">ที่อยู่จัดส่ง *</div>
+      <textarea class="note-input" id="cAddr" placeholder="บ้านเลขที่ / ซอย / แขวง / เขต / จังหวัด / รหัสไปรษณีย์" style="min-height:80px;"></textarea>
+      <div class="field-err" id="errCAddr"></div>
+    </div>
+  </div>
+
+  <!-- สรุปยอด -->
+  <div class="summary-box" id="orderSummaryBox">
+    <div class="summary-row"><span class="label">รูปแบบ</span><span class="value" id="sumMode">—</span></div>
+    <div class="summary-row"><span class="label">จำนวนชุด</span><span class="value" id="sumQty">—</span></div>
+    <div class="summary-row"><span class="label">ราคา/ชุด (เบื้องต้น)</span><span class="value" id="sumPpU">—</span></div>
+    <div class="summary-total"><span>ยอดประมาณการ</span><span id="sumTotal">— บาท</span></div>
+    <div style="font-size:11px;color:var(--muted);margin-top:6px;text-align:center;">* ทีมจะแจ้งราคาสุดท้ายทาง LINE ก่อนโอนค่ะ</div>
+  </div>
+
+
+  <button class="btn-submit" id="btnSubmit" onclick="submitOrder()">ส่งใบสั่ง — ทีมจะ LINE กลับค่ะ</button>
+  <div style="height:30px;"></div>
+</div>
+
+<!-- SUCCESS -->
+<div class="form-wrap success-screen" id="successScreen">
+  <div class="icon">🎀</div>
+  <h2>ส่งใบสั่งเรียบร้อยค่ะ!</h2>
+  <p>ทีม Snail รับออร์เดอร์ของคุณแล้ว<br>จะ LINE กลับเพื่อยืนยันราคาและรายละเอียดค่ะ</p>
+  <div class="order-ref" id="orderRef"></div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:6px;">ทักทีมได้เลยถ้ามีคำถามค่ะ</p>
+  <a href="https://line.me/R/ti/p/@snailshop" class="btn-line" target="_blank">ทัก LINE ทีม Snail</a>
+</div>
+
+<script>
+var currentMode = 'pick';
+var selectedPrice = 39;
+
+// ids ของ STEP 2–6, summary, submit ที่ซ่อนได้ใน pick mode
+var PICK_HIDE_IDS = ['card-shape','card-size','card-style','card-note','card-contact','orderSummaryBox','btnSubmit'];
+
+function setMode(mode, btn) {
+  currentMode = mode;
+  document.getElementById('btn-pick').classList.toggle('active', mode==='pick');
+  document.getElementById('btn-mix').classList.toggle('active', mode==='mix');
+  document.getElementById('sec-pick').style.display = mode==='pick' ? 'block' : 'none';
+  document.getElementById('sec-mix').style.display = mode==='mix' ? 'block' : 'none';
+  document.getElementById('liveInfoBox').style.display = mode==='pick' ? 'block' : 'none';
+  // pick mode → ซ่อน STEP 2-6, แสดง CTA ปุ่มกรอกออเดอร์
+  var isPick = mode === 'pick';
+  document.getElementById('pickCta').style.display = isPick ? 'block' : 'none';
+  PICK_HIDE_IDS.forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.style.display = isPick ? 'none' : '';
+  });
+  if (mode==='pick') {
+    selectedPrice = 39;
+    document.querySelectorAll('#sec-pick .tier-card').forEach(function(c){c.classList.add('selected');});
+  } else {
+    selectedPrice = 0;
+    document.querySelectorAll('#tierMix .tier-card').forEach(function(c){c.classList.remove('selected');});
+  }
+  updateSummary();
+}
+
+/* ── ข้อมูลทรง: แก้ที่นี่ที่เดียว ──
+   sizes: ความกว้าง mm นิ้วโป้ง→ก้อย แยกตามไซส์ เช่น M:[16,12,13,12,10] · null = ยังไม่มีข้อมูล (ไม่แสดง)
+   img:   ลิงก์/ base64 รูปจริง (กล่อง+ไม้บรรทัด) · ใส่แล้วจะแสดงแทนรูปวาด */
+var SHAPES = [
+  {name:'ยาวพส.',            cls:'stiletto',  note:'ยาว ปลายแหลม',          low:false, sizes:{S:null, M:null, L:null}, img:null},
+  {name:'ยาวเวียด',          cls:'almond',    note:'ยาว ปลายมนเรียว',       low:false, sizes:{S:null, M:null, L:null}, img:null},
+  {name:'ยาวกลาง',           cls:'square',    note:'ยาวปานกลาง',             low:true,  sizes:{S:null, M:null, L:null}, img:null},
+  {name:'สั้นมน/เกาหลี',     cls:'round',     note:'สั้น ปลายมน ใส่ง่าย',    low:false, sizes:{S:null, M:null, L:null}, img:null},
+  {name:'บัลเล่',            cls:'ballerina', note:'ปลายตัดตรง ทรงบัลเล่ต์', low:true,  sizes:{S:null, M:null, L:null}, img:null},
+  {name:'เท้า',              cls:'toe',       note:'สำหรับเล็บเท้า',         low:false, sizes:{S:null, M:null, L:null}, img:null},
+  {name:'หยดน้ำ/อัลม่อนกลาง', cls:'teardrop',  note:'ยาวกลาง ปลายมน',         low:false, sizes:{S:null, M:null, L:null}, img:null},
+  {name:'แหลมกลาง',          cls:'pointy',    note:'ยาวกลาง ปลายแหลม',       low:false, sizes:{S:null, M:null, L:null}, img:null},
+  {name:'แหลมจิ๋ว',          cls:'micro',     note:'สั้น ปลายแหลม',          low:false, sizes:{S:null, M:null, L:null}, img:null},
+  {name:'วงรี',              cls:'oval',      note:'ปลายโค้งรี',             low:false, sizes:{S:null, M:null, L:null}, img:null}
+];
+var LOW_TAG = ' <small style="color:#e74c3c;font-size:10px;">(น้อย)</small>';
+
+function shapePreviewHTML(s, closeFn) {
+  var out = '<div class="sp-head"><div class="sp-name">' + s.name + (s.low ? ' <small style="color:#ff9fb4;font-size:11px;font-weight:400;">มีน้อย</small>' : '') + '</div>' +
+            (closeFn ? '<button class="sp-close" onclick="' + closeFn + '()" aria-label="ปิด">✕</button>' : '') + '</div>';
+  if (s.img) out += '<img class="sp-photo" src="' + s.img + '" alt="ตัวอย่างทรง ' + s.name + '">';
+  else {
+    out += '<div class="sp-top"><div class="sp-box"><i></i><i></i><i></i><i></i><i></i></div>' +
+           '<div class="sp-desc">' + s.note + '<small>นิ้ว 1 = นิ้วโป้ง → 5 = นิ้วก้อย</small></div></div><div class="sp-row">';
+    for (var i = 0; i < 5; i++) out += '<div class="sp-tip"><div class="sp-nail ' + s.cls + '"></div><div class="sp-num">' + (i+1) + '</div></div>';
+    out += '</div>';
+  }
+  var rows = ['S','M','L'].filter(function(k){ return s.sizes && s.sizes[k]; });
+  if (rows.length) {
+    out += '<table class="sp-sizes"><tr><th>ไซส์</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>';
+    rows.forEach(function(k){ out += '<tr><td>' + k + '</td>' + s.sizes[k].map(function(v){ return '<td>' + v + '</td>'; }).join('') + '</tr>'; });
+    out += '</table><div class="sp-foot">ความกว้างหน้าเล็บ (mm)</div>';
+  } else {
+    out += '<div class="sp-foot">' + (s.img ? '' : 'ภาพวาดเพื่อดูทรงคร่าวๆ · ') + 'ตารางขนาดกำลังจะมาเร็วๆ นี้</div>';
+  }
+  return out;
+}
+
+/* เอาเมาส์ชี้ = ดูทรง (เฉพาะคอม) */
+var CAN_HOVER = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+var shapePop = null;
+function showShapePop(i, el) {
+  if (!shapePop) { shapePop = document.createElement('div'); shapePop.className = 'shape-preview open shape-pop'; document.body.appendChild(shapePop); }
+  shapePop.innerHTML = shapePreviewHTML(SHAPES[i], null);
+  shapePop.style.display = 'block';
+  var r = el.getBoundingClientRect(), w = 300, h = shapePop.offsetHeight;
+  var left = Math.min(Math.max(8, r.left + r.width/2 - w/2), window.innerWidth - w - 8);
+  var top = (r.bottom + 8 + h < window.innerHeight) ? r.bottom + 8 : Math.max(8, r.top - h - 8);
+  shapePop.style.left = left + 'px'; shapePop.style.top = top + 'px';
+}
+function hideShapePop() { if (shapePop) shapePop.style.display = 'none'; }
+function addHover(el, i) {
+  if (!CAN_HOVER) return;
+  el.addEventListener('mouseenter', function(){ showShapePop(i, el); });
+  el.addEventListener('mouseleave', hideShapePop);
+  el.addEventListener('click', hideShapePop);
+}
+window.addEventListener('scroll', hideShapePop, {passive:true});
+
+function renderShapes() {
+  var chipWrap = document.getElementById('shapeChips');
+  var tagWrap = document.getElementById('shapeInfoTags');
+  SHAPES.forEach(function(s, i) {
+    if (chipWrap) {
+      var c = document.createElement('div');
+      c.className = 'chip'; c.dataset.name = s.name; c.dataset.idx = i;
+      c.innerHTML = s.name + (s.low ? LOW_TAG : '');
+      c.onclick = function(){ toggleChip(c, 'shape'); showShapeInline(i); };
+      addHover(c, i);
+      chipWrap.appendChild(c);
+    }
+    if (tagWrap) {
+      var t = document.createElement('span');
+      t.className = 'info-tag tap'; t.setAttribute('role','button'); t.tabIndex = 0;
+      t.innerHTML = s.name + (s.low ? ' <small style="color:var(--muted)">(น้อย)</small>' : '');
+      t.onclick = function(){ openShapeModal(i); };
+      t.onkeydown = function(e){ if (e.key==='Enter'||e.key===' ') { e.preventDefault(); openShapeModal(i); } };
+      addHover(t, i);
+      tagWrap.appendChild(t);
+    }
+  });
+}
+function showShapeInline(i) {
+  var box = document.getElementById('shapeInline');
+  box.innerHTML = shapePreviewHTML(SHAPES[i], 'closeShapePreview');
+  box.classList.add('open');
+}
+function closeShapePreview() { document.getElementById('shapeInline').classList.remove('open'); }
+function openShapeModal(i) {
+  document.getElementById('shapeModalBody').innerHTML = shapePreviewHTML(SHAPES[i], 'closeShapeModal');
+  document.getElementById('shapeModal').classList.add('open');
+}
+function closeShapeModal() { document.getElementById('shapeModal').classList.remove('open'); }
+document.addEventListener('keydown', function(e){ if (e.key==='Escape') closeShapeModal(); });
+renderShapes();
+setMode(currentMode, null);
+/* ลิงก์ตรงสำหรับลูกค้าคละงาน: reseller/#mix หรือ reseller/?mode=mix */
+(function(){
+  if (location.hash !== '#mix' && !/[?&]mode=mix\b/.test(location.search)) return;
+  setMode('mix', document.getElementById('btn-mix'));
+  var form = document.getElementById('mainForm');
+  form.style.display = 'block';
+  document.getElementById('orderToggleIcon').classList.add('open');
+  setTimeout(function(){ document.getElementById('order').scrollIntoView({block:'start'}); }, 80);
+})();
+
+function selectTier(el, price) {
+  el.parentNode.querySelectorAll('.tier-card').forEach(function(c){c.classList.remove('selected');});
+  el.classList.add('selected');
+  selectedPrice = price;
+  if (currentMode==='mix') {
+    if (price===35) { document.getElementById('sizeM').value=50; }
+    if (price===33) { document.getElementById('sizeM').value=100; }
+    document.getElementById('sizeS').value=0;
+    document.getElementById('sizeL').value=0;
+  }
+  updateSummary();
+}
+
+function toggleChip(el, group) {
+  el.classList.toggle('selected');
+  updateSummary();
+}
+
+function getTotalQty() {
+  return (parseInt(document.getElementById('sizeS').value)||0)
+       + (parseInt(document.getElementById('sizeM').value)||0)
+       + (parseInt(document.getElementById('sizeL').value)||0);
+}
+
+['sizeS','sizeM','sizeL'].forEach(function(id){
+  document.getElementById(id).addEventListener('input', updateSummary);
+});
+
+function updateSummary() {
+  var qty = getTotalQty();
+  var price = selectedPrice;
+  document.getElementById('sumMode').textContent = currentMode==='pick' ? 'เลือกงาน' : 'คละงาน';
+  document.getElementById('sumQty').textContent = qty>0 ? qty+' ชุด' : '—';
+  document.getElementById('sumPpU').textContent = price>0 ? price+' บาท' : '—';
+  document.getElementById('sumTotal').textContent = (qty>0&&price>0) ? (qty*price).toLocaleString()+' บาท' : '—';
+}
+
+function previewStyleRef(input) {
+  if (input.files&&input.files[0]) {
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      document.getElementById('styleRefImg').src = e.target.result;
+      document.getElementById('styleRefPreview').style.display = 'block';
+      document.querySelector('label[for="styleRefPhoto"]').style.borderColor = '#27ae60';
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+function showFieldErr(id, msg) {
+  var el = document.getElementById(id);
+  el.style.borderColor = '#e74c3c';
+  document.getElementById('err'+id.charAt(0).toUpperCase()+id.slice(1)).textContent = msg;
+  el.focus();
+}
+function clearFieldErr(id) {
+  var el = document.getElementById(id);
+  if (el) el.style.borderColor = '';
+  var e2 = document.getElementById('err'+id.charAt(0).toUpperCase()+id.slice(1));
+  if (e2) e2.textContent = '';
+}
+
+function submitOrder() {
+  ['cName','cPhone','cLine','cAddr'].forEach(clearFieldErr);
+  var name = document.getElementById('cName').value.trim();
+  var phone = document.getElementById('cPhone').value.trim().replace(/[-\s]/g,'');
+  var line = document.getElementById('cLine').value.trim();
+  var addr = document.getElementById('cAddr').value.trim();
+  var qty = getTotalQty();
+  var ok = true;
+
+  if (!name||name.split(/\s+/).filter(function(x){return x.length>=2;}).length<2) {
+    showFieldErr('cName','กรุณากรอกชื่อและนามสกุล'); ok=false;
+  }
+  if (!/^0\d{9}$/.test(phone)) {
+    if(ok) showFieldErr('cPhone','เบอร์โทรต้องเป็นตัวเลข 10 หลัก ขึ้นต้นด้วย 0'); ok=false;
+  }
+  if (!line||line.length<4||/^\d+$/.test(line)) {
+    if(ok) showFieldErr('cLine','กรุณากรอก LINE ID ที่ถูกต้อง'); ok=false;
+  }
+  if (!addr||addr.length<10) {
+    if(ok) showFieldErr('cAddr','กรุณากรอกที่อยู่จัดส่งให้ครบ'); ok=false;
+  }
+  if (qty===0) { alert('กรุณากรอกจำนวนชุดที่ต้องการค่ะ'); ok=false; }
+  if (!ok) return;
+
+  var ref = 'SN'+Date.now().toString().slice(-6);
+  var shapes = Array.from(document.querySelectorAll('#shapeChips .chip.selected')).map(function(c){return c.dataset.name || c.textContent;});
+  var styles = Array.from(document.querySelectorAll('#styleChips .chip.selected')).map(function(c){return c.textContent;});
+
+  var refText = [
+    'เลขออร์เดอร์: '+ref,
+    'รูปแบบ: '+(currentMode==='pick'?'เลือกงาน':'คละงาน'),
+    'จำนวน: '+qty+' ชุด @ '+selectedPrice+' บาท (ประมาณการ)',
+    shapes.length?'ทรง: '+shapes.join(', '):'',
+    styles.length?'สไตล์: '+styles.join(', '):'',
+    document.getElementById('styleQtyNote').value.trim()?'จำนวนสไตล์: '+document.getElementById('styleQtyNote').value.trim():'',
+    'ไซส์: S='+document.getElementById('sizeS').value+' M='+document.getElementById('sizeM').value+' L='+document.getElementById('sizeL').value,
+    'ชื่อ: '+name,'เบอร์: '+phone,'LINE: '+line,'ที่อยู่: '+addr
+  ].filter(Boolean).join('\n');
+
+  document.getElementById('orderRef').style.whiteSpace='pre-line';
+  document.getElementById('orderRef').textContent = refText;
+
+  fetch('https://script.google.com/macros/s/AKfycbway1U_69h9zxlU3Aga3rzk_j4R-PzFDjk9enYBTIj4HqEWN44OJ0gaVl8Jb0Kvmn1lwA/exec', {
+    method:'POST', body: JSON.stringify({
+      website:document.getElementById('cWebsite').value,
+      orderRef:ref, mode:currentMode==='pick'?'เลือกงาน':'คละงาน',
+      qty:qty, pricePerUnit:selectedPrice, total:qty*selectedPrice,
+      shapes:shapes, sizeS:parseInt(document.getElementById('sizeS').value)||0,
+      sizeM:parseInt(document.getElementById('sizeM').value)||0,
+      sizeL:parseInt(document.getElementById('sizeL').value)||0,
+      styles:styles,
+      styleQty:document.getElementById('styleQtyNote').value.trim(),
+      note:document.getElementById('noteField').value.trim(),
+      name:name, phone:phone, lineId:line, address:addr
+    })
+  }).catch(function(){});
+
+  document.getElementById('mainForm').style.display='none';
+  document.getElementById('successScreen').style.display='block';
+  window.scrollTo(0,0);
+}
+
+updateSummary();
+
+function toggleOrderForm() {
+  var form = document.getElementById('mainForm');
+  var icon = document.getElementById('orderToggleIcon');
+  var isOpen = form.style.display !== 'none';
+  if (isOpen) {
+    form.style.display = 'none';
+    icon.classList.remove('open');
+  } else {
+    form.style.display = 'block';
+    icon.classList.add('open');
+    setTimeout(function(){ document.getElementById('order').scrollIntoView({behavior:'smooth', block:'start'}); }, 50);
+  }
+}
+
+// hero CTA "สั่งเลย" เปิดฟอร์มด้วย
+document.querySelector('.hero-cta').addEventListener('click', function(e){
+  e.preventDefault();
+  var form = document.getElementById('mainForm');
+  var icon = document.getElementById('orderToggleIcon');
+  form.style.display = 'block';
+  icon.classList.add('open');
+  setTimeout(function(){ document.getElementById('order').scrollIntoView({behavior:'smooth', block:'start'}); }, 50);
+});
+</script>
+<!-- PRICE NOTICE POPUP -->
+<div class="modal-overlay" id="priceNoticeModal" onclick="closePriceNotice(event)" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:16px;padding:24px 20px;max-width:300px;width:88%;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,0.2);">
+    <div style="font-size:28px;margin-bottom:8px;">💬</div>
+    <div style="font-weight:700;color:var(--accent);font-size:15px;margin-bottom:10px;">แจ้งให้ทราบก่อนนะคะ</div>
+    <div style="font-size:13px;color:#444;line-height:1.7;margin-bottom:16px;">บางสไตล์มีราคาแตกต่างจากพื้นฐาน<br>ทีมจะแจ้งเรทราคาที่แน่นอน<br>กลับทาง <strong>LINE</strong> ก่อนโอนนะคะ</div>
+    <button onclick="document.getElementById('priceNoticeModal').style.display='none';" style="background:var(--accent);color:#fff;border:none;border-radius:20px;padding:9px 28px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;">รับทราบ</button>
+  </div>
+</div>
+
+<script>
+var _priceNoticeSeen = false;
+var _originalPreviewStyleRef = previewStyleRef;
+previewStyleRef = function(input) {
+  // Limit to 10 files
+  if (input.files && input.files.length > 10) {
+    alert('เลือกได้สูงสุด 10 รูปนะคะ');
+    input.value = '';
+    return;
+  }
+  _originalPreviewStyleRef(input);
+  if (!_priceNoticeSeen && input.files && input.files.length > 0) {
+    _priceNoticeSeen = true;
+    document.getElementById('priceNoticeModal').style.display = 'flex';
+  }
+};
+function closePriceNotice(e) {
+  if (e.target === document.getElementById('priceNoticeModal')) {
+    document.getElementById('priceNoticeModal').style.display = 'none';
+  }
+}
+function switchTier(tier) {
+  document.getElementById('tierNormal').style.display = tier === 'normal' ? 'block' : 'none';
+  document.getElementById('tierPremium').style.display = tier === 'premium' ? 'block' : 'none';
+  document.getElementById('tabNormal').classList.toggle('active', tier === 'normal');
+  document.getElementById('tabPremium').classList.toggle('active', tier === 'premium');
+}
+</script>
+<div class="shape-modal" id="shapeModal" onclick="if(event.target===this)closeShapeModal()">
+  <div class="shape-modal-inner shape-preview open" id="shapeModalBody"></div>
+</div>
+</body>
+</html>
