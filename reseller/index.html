@@ -521,8 +521,28 @@
   .lb .lb-x { top: 14px; right: 14px; } .lb .lb-p { left: 10px; top: 50%; } .lb .lb-n { right: 10px; top: 50%; }
   .lb .lb-c { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: #ddd; font-size: 13px; }
   /* ใบสั่ง ขั้น 4 */
-  .tq { display: flex; align-items: center; gap: 10px; border: 2px solid var(--border); border-radius: 12px; padding: 8px; margin-bottom: 8px; transition: all .15s; }
-  .tq.on { border-color: var(--accent); background: #fff0f8; }
+  .tqb { border: 2px solid var(--border); border-radius: 12px; margin-bottom: 8px; transition: border-color .15s, background .15s; overflow: hidden; }
+  .tqb.on { border-color: var(--accent); background: #fff0f8; }
+  .tq { display: flex; align-items: center; gap: 10px; padding: 8px; }
+  .tqb:not(.open) .tq { cursor: pointer; }
+  .tqb:not(.open) .tq img { width: 38px; height: 38px; }
+  .tq-add { flex: none; border: 1.5px solid var(--border); background: #fff; color: var(--accent); border-radius: 20px; padding: 6px 12px;
+    font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .tq-body { padding: 0 10px 10px; }
+  .tq-lab { font-size: 12px; color: var(--muted); margin: 8px 0 6px; }
+  .tq-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .tq-chips button { padding: 4px 11px; border-radius: 20px; border: 1.5px solid var(--border); background: #fff; color: var(--text); font-family: inherit; font-size: 12px; cursor: pointer; }
+  .tq-chips button.on { border-color: var(--accent); color: var(--accent); background: #fff; font-weight: 700; }
+  .tq-imgs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .tq-im { position: relative; flex: none; width: 76px; height: 76px; border-radius: 10px; overflow: hidden; border: 2px solid transparent; background: #f6eef2; }
+  .tq-im.liked { border-color: var(--accent); }
+  .tq-im > button { border: 0; padding: 0; background: none; width: 100%; height: 100%; cursor: zoom-in; }
+  .tq-im img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tq-im .heart { position: absolute; top: 3px; right: 3px; width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9);
+    color: #b9a0ad; font-size: 15px; line-height: 26px; text-align: center; cursor: pointer; padding: 0; }
+  .tq-im.liked .heart { color: var(--accent); }
+  .tq-hint { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .tq-hide { border: 0; background: none; color: var(--muted); font-family: inherit; font-size: 12px; cursor: pointer; padding: 6px 0 0; text-decoration: underline; }
   .tq img { width: 54px; height: 54px; object-fit: cover; border-radius: 8px; flex: none; background: #f6eef2; }
   .tq .tq-t { flex: 1; min-width: 0; font-size: 13px; }
   .tq .tq-t b { color: var(--accent); font-size: 16px; font-weight: 900; }
@@ -805,29 +825,12 @@ window.onCfgApplied = function () {   // แท็บราคาที่เป
     <div id="typeRows"></div>
     <div class="tq-sum" id="typeSum"></div>
     <div class="rule-box" id="ruleBox">📌 งานคละตามใบสั่ง ร้านขอปรับเปลี่ยนแบบได้ไม่เกิน 5% ของจำนวน · แอดมินถ่ายรูปงานให้ดูก่อนส่งทุกครั้ง</div>
-    <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:12px;">
-      <div class="field-label" style="margin-bottom:6px;">สไตล์ที่อยากได้เป็นพิเศษ <span style="color:var(--muted);font-size:11px;">(ถ้ามี)</span></div>
-      <textarea class="note-input" id="styleQtyNote" placeholder="เช่น 39฿ เน้นหวานๆ 20 ชุด / ไม่เอาสีดำ" style="min-height:56px;" maxlength="500"></textarea>
-    </div>
-    <div style="margin-top:10px;">
-      <div class="field-label" style="margin-bottom:6px;">แนบรูปอ้างอิงสไตล์ <span style="color:var(--muted);font-size:11px;">(ถ้ามี)</span></div>
-      <label class="slip-label" for="styleRefPhoto" style="border-color:#e0d0ea;padding:14px;">
-        <div style="font-size:22px;margin-bottom:2px;">🖼️</div>
-        <div style="font-size:13px;color:var(--accent);font-weight:700;">เลือกรูปอ้างอิง</div>
-        <div style="font-size:11px;color:var(--muted);margin-top:2px;">ถ่ายหรือเลือกจากคลังรูป</div>
-        <input type="file" id="styleRefPhoto" accept="image/*" multiple style="display:none;" onchange="previewStyleRef(this)">
-      </label>
-      <div id="styleRefPreview" style="display:none;margin-top:8px;">
-        <img id="styleRefImg" style="max-width:100%;border-radius:8px;border:1px solid var(--border);" alt="รูปอ้างอิง">
-        <div style="font-size:11px;color:var(--muted);margin-top:4px;">📌 ทีมจะดูรูปนี้ประกอบ — บางสไตล์อาจมีราคาเพิ่มเติม ทีมจะแจ้งกลับก่อนค่ะ</div>
-      </div>
-    </div>
   </div>
 
   <!-- STEP 5: หมายเหตุ -->
   <div class="card" id="card-note">
-    <div class="card-title"><div class="step-num">5</div>หมายเหตุเพิ่มเติม <span style="font-size:11px;font-weight:400;color:var(--muted);">(ถ้ามี)</span></div>
-    <textarea class="note-input" id="noteField" placeholder="เช่น ขอสีพาสเทลเป็นหลัก / ไม่เอาสีดำ / ต้องการ tutorial ด้วย"></textarea>
+    <div class="card-title"><div class="step-num">5</div>หมายเหตุ <span style="font-size:11px;font-weight:400;color:var(--muted);">(ถ้ามี)</span></div>
+    <textarea class="note-input" id="noteField" maxlength="500" placeholder="เช่น ขอสีพาสเทลเป็นหลัก / ไม่เอาสีดำ / 39฿ เน้นหวานๆ 20 ชุด"></textarea>
   </div>
 
   <!-- STEP 6: ข้อมูลติดต่อ -->
@@ -914,7 +917,7 @@ function buildGal(raw) {
     var cs = (raw.cats || []).filter(function (c) { return c.tier === t; });
     var names = {}; cs.forEach(function (c) { names[c.id] = c.name; });
     var imgs = (raw.imgs || []).filter(function (i) { return i.tier === t && /^[a-z0-9]+\/[A-Za-z0-9_.-]+$/.test(i.path); }).map(function (i) {
-      return { src: SB + '/storage/v1/object/public/site-images/' + i.path, cats: (i.cats || []).map(function (id) { return names[id]; }).filter(Boolean) };
+      return { path: i.path, src: SB + '/storage/v1/object/public/site-images/' + i.path, cats: (i.cats || []).map(function (id) { return names[id]; }).filter(Boolean) };
     });
     var fb = GAL_FALLBACK[t];
     g[t] = { cats: cs.length ? cs.map(function (c) { return c.name; }) : fb.cats, imgs: imgs.length ? imgs : fb.imgs };
@@ -1026,43 +1029,107 @@ function stepper(get, set, label) {
   w.appendChild(m); w.appendChild(i); w.appendChild(pl);
   return w;
 }
+var OPEN = { normal: true, paint: false, y2k: false }, VIEW = { normal: '', paint: '', y2k: '' }, LIKE_CATS = { normal: {}, paint: {} }, LIKE_IMGS = {};
+var MAX_LIKES = 30;
+function likedPaths() { return Object.keys(LIKE_IMGS).filter(function (k) { return LIKE_IMGS[k]; }); }
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function renderTier(t) {
+  var g = (GAL || GAL_FALLBACK)[t], info = TIER_INFO[t], open = OPEN[t] || qtyOf(t) > 0;
+  var box = el('div', 'tqb' + (open ? ' open' : '')), head = el('div', 'tq'), img = el('img'), tx = el('div', 'tq-t');
+  box.id = 'tq_' + t;
+  img.src = (g.imgs[0] || {}).src || ''; img.alt = ''; img.loading = 'lazy';
+  tx.appendChild(el('b', null, info.price + '฿'));
+  tx.appendChild(document.createTextNode(' ' + (t === 'y2k' ? g.cats.join(' · ') : info.name)));
+  if (open) tx.appendChild(el('small', null, info.note));
+  head.appendChild(img); head.appendChild(tx); box.appendChild(head);
+  if (!open) {
+    var add = el('button', 'tq-add', '＋ เพิ่ม ▾'); add.type = 'button'; add.setAttribute('aria-expanded', 'false'); add.setAttribute('aria-label', 'เพิ่มงาน ' + info.price + ' บาท');
+    head.appendChild(add);
+    head.onclick = function () { OPEN[t] = true; rerenderTier(t); };
+    return box;
+  }
+  var body = el('div', 'tq-body');
+  if (t === 'y2k') {
+    var tot = el('div'); tot.id = 'y2kTot'; tot.style.cssText = 'font-weight:900;color:var(--accent);flex:none;';
+    head.appendChild(tot);
+    var sub = el('div', 'tq-sub'); sub.style.margin = '0';
+    sub.appendChild(el('div', 'tq-sl', 'ใส่จำนวนแยกตามแบบ (ไม่ระบุแบบ ใส่ที่ "' + MIX69 + '")'));
+    g.cats.concat([MIX69]).forEach(function (c) {
+      var r = el('div', 'tq-r'); r.appendChild(el('span', null, c));
+      r.appendChild(stepper(function () { return QTY.y2k[c] || 0; }, function (v) { QTY.y2k[c] = v; }, '69 ' + c));
+      sub.appendChild(r);
+    });
+    body.appendChild(sub);
+  } else {
+    head.appendChild(stepper(function () { return QTY[t]; }, function (v) { QTY[t] = v; }, info.price + ' บาท'));
+  }
+  // หมวด: 39/45 = สไตล์ที่ชอบ (เลือกได้หลายหมวด) · 69 = กรองดูรูปแต่ละแบบ
+  var likeMode = t !== 'y2k';
+  body.appendChild(el('div', 'tq-lab', likeMode ? 'สไตล์ที่ชอบ (ไม่บังคับ) · แตะหมวดเพื่อดูรูป' : 'ดูรูปแต่ละแบบ'));
+  var chips = el('div', 'tq-chips');
+  (likeMode ? g.cats : [''].concat(g.cats)).forEach(function (c) {
+    var on = likeMode ? !!LIKE_CATS[t][c] : VIEW[t] === c;
+    var b = el('button', on ? 'on' : '', (likeMode && on ? '✓ ' : '') + (c || 'ทั้งหมด')); b.type = 'button'; b.setAttribute('aria-pressed', on);
+    b.onclick = function () {
+      if (likeMode) { LIKE_CATS[t][c] = !LIKE_CATS[t][c]; VIEW[t] = LIKE_CATS[t][c] ? c : ''; } else VIEW[t] = c;
+      rerenderTier(t); updateSummary();
+    };
+    chips.appendChild(b);
+  });
+  body.appendChild(chips);
+  var list = g.imgs.filter(function (i) { return !VIEW[t] || i.cats.indexOf(VIEW[t]) >= 0; });
+  var strip = el('div', 'tq-imgs');
+  if (!list.length) strip.appendChild(el('div', 'tq-hint', 'ยังไม่มีรูปหมวดนี้บนเว็บ'));
+  list.forEach(function (im, k) {
+    var liked = !!(im.path && LIKE_IMGS[im.path]), w = el('div', 'tq-im' + (liked ? ' liked' : '')), zb = el('button'), pic = el('img');
+    zb.type = 'button'; zb.setAttribute('aria-label', 'ขยายรูปที่ ' + (k + 1));
+    pic.src = im.src; pic.alt = ''; pic.loading = 'lazy'; zb.appendChild(pic);
+    zb.onclick = function () { lbList = list; lbOpen(k); };
+    w.appendChild(zb);
+    if (im.path) {
+      var h = el('button', 'heart', liked ? '♥' : '♡'); h.type = 'button'; h.setAttribute('aria-pressed', liked); h.setAttribute('aria-label', (liked ? 'เลิกชอบ' : 'ชอบ') + 'รูปที่ ' + (k + 1));
+      h.onclick = function () {
+        if (!LIKE_IMGS[im.path] && likedPaths().length >= MAX_LIKES) return alert('กด ♡ ได้สูงสุด ' + MAX_LIKES + ' รูปค่ะ');
+        LIKE_IMGS[im.path] = !LIKE_IMGS[im.path]; rerenderTier(t); updateSummary();
+      };
+      w.appendChild(h);
+    }
+    strip.appendChild(w);
+  });
+  body.appendChild(strip);
+  if (list.some(function (i) { return i.path; })) body.appendChild(el('div', 'tq-hint', 'แตะ ♡ ที่รูปที่ชอบ ทีมจะดูรูปนี้ตอนจัดงาน · แตะรูปเพื่อขยาย'));
+  if (t !== 'normal') {
+    var hide = el('button', 'tq-hide', 'ไม่เอา ' + info.price + '฿ · ซ่อน ▴'); hide.type = 'button';
+    hide.onclick = function () {
+      if (qtyOf(t) > 0 && !confirm('เอางาน ' + info.price + '฿ ออกจากใบสั่ง?')) return;
+      if (t === 'y2k') for (var k in QTY.y2k) QTY.y2k[k] = 0; else QTY[t] = 0;
+      OPEN[t] = false; rerenderTier(t); fillM(); updateSummary();
+    };
+    body.appendChild(hide);
+  }
+  box.appendChild(body);
+  return box;
+}
+function rerenderTier(t) { var old = document.getElementById('tq_' + t); if (old) old.replaceWith(renderTier(t)); updateSummary(); }
 function renderTypes() {
   var box = document.getElementById('typeRows');
   if (!box) return;
   box.textContent = '';
-  var y2kCats = (GAL || GAL_FALLBACK).y2k.cats.concat([MIX69]), keep = {};
-  y2kCats.forEach(function (c) { keep[c] = QTY.y2k[c] || 0; });
+  var g = GAL || GAL_FALLBACK, keep = {};
+  g.y2k.cats.concat([MIX69]).forEach(function (c) { keep[c] = QTY.y2k[c] || 0; });
   QTY.y2k = keep;
-  TIERS.forEach(function (t) {
-    if (!tierOn(t)) return;
-    var info = TIER_INFO[t], row = document.createElement('div'), img = document.createElement('img'), tx = document.createElement('div');
-    row.className = 'tq'; row.id = 'tq_' + t;
-    img.src = ((GAL || GAL_FALLBACK)[t].imgs[0] || {}).src || ''; img.alt = ''; img.loading = 'lazy';
-    tx.className = 'tq-t';
-    tx.appendChild(document.createElement('b')).textContent = info.price + '฿';
-    tx.appendChild(document.createTextNode(' ' + (t === 'y2k' ? info.name + ' · ' + (GAL || GAL_FALLBACK).y2k.cats.join(' / ') : info.name)));
-    tx.appendChild(document.createElement('small')).textContent = info.note;
-    row.appendChild(img); row.appendChild(tx);
-    if (t === 'y2k') {
-      var tot = document.createElement('div'); tot.id = 'y2kTot'; tot.style.cssText = 'font-weight:900;color:var(--accent);flex:none;';
-      row.appendChild(tot); box.appendChild(row);
-      var sub = document.createElement('div'); sub.className = 'tq-sub';
-      sub.appendChild(document.createElement('div')).className = 'tq-sl';
-      sub.firstChild.textContent = 'ใส่จำนวน 69฿ แยกตามแบบ (ไม่ระบุแบบ ใส่ที่ "' + MIX69 + '")';
-      y2kCats.forEach(function (c) {
-        var r = document.createElement('div'); r.className = 'tq-r';
-        r.appendChild(document.createElement('span')).textContent = c;
-        r.appendChild(stepper(function () { return QTY.y2k[c] || 0; }, function (v) { QTY.y2k[c] = v; }, '69 ' + c));
-        sub.appendChild(r);
-      });
-      box.appendChild(sub);
-    } else {
-      row.appendChild(stepper(function () { return QTY[t]; }, function (v) { QTY[t] = v; }, info.price + ' บาท'));
-      box.appendChild(row);
-    }
-  });
+  TIERS.forEach(function (t) { if (tierOn(t)) box.appendChild(renderTier(t)); });
   if (!box.firstChild) box.textContent = 'ตอนนี้ปิดรับออร์เดอร์ทุกราคาชั่วคราว ทัก LINE @snailshop ได้เลยค่ะ';
   updateSummary();
+}
+function likeSummary() {
+  var parts = [];
+  ['normal', 'paint'].forEach(function (t) {
+    if (!tierOn(t)) return;
+    var cs = Object.keys(LIKE_CATS[t]).filter(function (c) { return LIKE_CATS[t][c]; });
+    if (cs.length) parts.push(TIER_INFO[t].price + '฿ ' + cs.join(', '));
+  });
+  return parts;
 }
 function fillM() {   // ไซส์ M = จำนวนงานทั้งหมด − S − L (แก้เองได้)
   var c = calcOrder(), S = parseInt(document.getElementById('sizeS').value) || 0, L = parseInt(document.getElementById('sizeL').value) || 0;
@@ -1259,18 +1326,6 @@ function updateSummary() {
   document.getElementById('sumTotal').textContent = c.qty ? money(c.total) + ' บาท' : '— บาท';
 }
 
-function previewStyleRef(input) {
-  if (input.files&&input.files[0]) {
-    var reader = new FileReader();
-    reader.onload = function(e) {
-      document.getElementById('styleRefImg').src = e.target.result;
-      document.getElementById('styleRefPreview').style.display = 'block';
-      document.querySelector('label[for="styleRefPhoto"]').style.borderColor = '#27ae60';
-    };
-    reader.readAsDataURL(input.files[0]);
-  }
-}
-
 function showFieldErr(id, msg) {
   var el = document.getElementById(id);
   el.style.borderColor = '#e74c3c';
@@ -1310,45 +1365,67 @@ function submitOrder() {
   if (qty===0) { alert('กรุณาใส่จำนวนงานที่ขั้น 4 ค่ะ'); document.getElementById('card-style').scrollIntoView({behavior:'smooth', block:'start'}); return; }
   if (getTotalQty() !== qty) { alert('จำนวนไซส์รวม (' + getTotalQty() + ' ชุด) ไม่ตรงกับจำนวนงาน (' + qty + ' ชุด) ค่ะ'); document.getElementById('card-size').scrollIntoView({behavior:'smooth', block:'start'}); return; }
 
-  var ref = 'SN'+Date.now().toString().slice(-6);
   var shapes = Array.from(document.querySelectorAll('#shapeChips .chip.selected')).map(function(c){return c.dataset.name || c.textContent;});
-  var styles = c.lines.map(function(l){ return l.t; });
-  var ppu = c.n ? c.u : (c.p && !c.y ? 45 : c.y && !c.p ? 69 : 0);
+  var likes = likeSummary(), imgs = likedPaths(), note = document.getElementById('noteField').value.trim();
+  var y = {}; if (tierOn('y2k')) for (var k in QTY.y2k) if (QTY.y2k[k] > 0) y[k] = QTY.y2k[k];
+  var likeCats = [];
+  ['normal', 'paint'].forEach(function (t) { if (tierOn(t)) for (var cn in LIKE_CATS[t]) if (LIKE_CATS[t][cn]) likeCats.push({ tier: t, name: cn }); });
+  var sz = { s: parseInt(document.getElementById('sizeS').value)||0, m: parseInt(document.getElementById('sizeM').value)||0, l: parseInt(document.getElementById('sizeL').value)||0 };
+  var btn = document.getElementById('btnSubmit'), btnText = btn.textContent;
+  btn.disabled = true; btn.textContent = 'กำลังส่ง…';
 
-  var refText = [
-    'เลขออร์เดอร์: '+ref,
-    'รูปแบบ: '+(currentMode==='pick'?'เลือกงาน':'คละงาน'),
-    'จำนวน: '+qty+' ชุด · ยอดประมาณ '+c.total.toLocaleString('th-TH')+' บาท (ยังไม่รวมค่าส่ง)',
-    styles.map(function(t){ return '  • '+t; }).join('\n'),
-    'เปลี่ยนแบบได้ไม่เกิน '+c.swap+' ชุด (5%) · แอดมินถ่ายรูปงานให้ดูก่อนส่ง',
-    shapes.length?'ทรง: '+shapes.join(', '):'',
-    document.getElementById('styleQtyNote').value.trim()?'สไตล์ที่อยากได้: '+document.getElementById('styleQtyNote').value.trim():'',
-    'ไซส์: S='+document.getElementById('sizeS').value+' M='+document.getElementById('sizeM').value+' L='+document.getElementById('sizeL').value,
-    'ชื่อ: '+name,'เบอร์: '+phone,'LINE: '+line,'ที่อยู่: '+addr
-  ].filter(Boolean).join('\n');
+  // 1) บันทึกเข้าหลังบ้าน (ตรวจข้อมูล + กันสแปมที่เซิร์ฟเวอร์) · 2) แจ้ง LINE ผ่าน Apps Script เหมือนเดิม (ข้อความอย่างเดียว)
+  //    หลังบ้านล่ม/ยังไม่ได้รัน SQL → ยังแจ้ง LINE ตามปกติ ใบสั่งไม่หาย · ข้อมูลผิด/ส่งถี่เกิน → บอกลูกค้า ไม่ส่ง
+  fetch(SB + '/rest/v1/rpc/submit_reseller_order', {
+    method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p: {
+      website: document.getElementById('cWebsite').value, mode: currentMode, q39: qtyOf('normal'), q45: qtyOf('paint'), q69: y,
+      size_s: sz.s, size_m: sz.m, size_l: sz.l, shapes: shapes, likeCats: likeCats, likeImgs: imgs,
+      note: note, name: name, phone: phone, line: line, address: addr } })
+  }).then(function (r) {
+    return r.json().catch(function () { return null; }).then(function (j) { return { ok: r.ok, j: j }; });
+  }).then(function (res) {
+    if (res.ok && typeof res.j === 'string') return finish(res.j, true);
+    if (res.j && res.j.code === 'P0001' && res.j.message) { btn.disabled = false; btn.textContent = btnText; alert(res.j.message); return; }
+    finish('SN' + Date.now().toString().slice(-6), false);
+  }).catch(function () { finish('SN' + Date.now().toString().slice(-6), false); });
 
-  document.getElementById('orderRef').style.whiteSpace='pre-line';
-  document.getElementById('orderRef').textContent = refText;
+  function finish(ref, saved) {
+    var styles = c.lines.map(function(l){ return l.t; });
+    if (likes.length) styles.push('ชอบ: ' + likes.join(' · '));
+    if (imgs.length) styles.push('♡ รูปที่ชอบ ' + imgs.length + ' รูป' + (saved ? ' (ดูในหลังบ้าน)' : ''));
+    var ppu = c.n ? c.u : (c.p && !c.y ? 45 : c.y && !c.p ? 69 : 0);
+    var refText = [
+      'เลขออร์เดอร์: '+ref,
+      'รูปแบบ: '+(currentMode==='pick'?'เลือกงาน':'คละงาน'),
+      'จำนวน: '+qty+' ชุด · ยอดประมาณ '+c.total.toLocaleString('th-TH')+' บาท (ยังไม่รวมค่าส่ง)',
+      styles.map(function(t){ return '  • '+t; }).join('\n'),
+      'เปลี่ยนแบบได้ไม่เกิน '+c.swap+' ชุด (5%) · แอดมินถ่ายรูปงานให้ดูก่อนส่ง',
+      shapes.length?'ทรง: '+shapes.join(', '):'',
+      'ไซส์: S='+sz.s+' M='+sz.m+' L='+sz.l,
+      note?'หมายเหตุ: '+note:'',
+      'ชื่อ: '+name,'เบอร์: '+phone,'LINE: '+line,'ที่อยู่: '+addr
+    ].filter(Boolean).join('\n');
+    document.getElementById('orderRef').style.whiteSpace='pre-line';
+    document.getElementById('orderRef').textContent = refText;
 
-  fetch('https://script.google.com/macros/s/AKfycbway1U_69h9zxlU3Aga3rzk_j4R-PzFDjk9enYBTIj4HqEWN44OJ0gaVl8Jb0Kvmn1lwA/exec', {
-    method:'POST', body: JSON.stringify({
-      website:document.getElementById('cWebsite').value,
-      orderRef:ref, mode:currentMode==='pick'?'เลือกงาน':'คละงาน',
-      qty:qty, pricePerUnit:ppu, total:c.total,
-      items:{ p39:c.n, p45:c.p, p69:c.y, p69Detail:QTY.y2k }, swapMax:c.swap,
-      shapes:shapes, sizeS:parseInt(document.getElementById('sizeS').value)||0,
-      sizeM:parseInt(document.getElementById('sizeM').value)||0,
-      sizeL:parseInt(document.getElementById('sizeL').value)||0,
-      styles:styles,
-      styleQty:document.getElementById('styleQtyNote').value.trim(),
-      note:document.getElementById('noteField').value.trim(),
-      name:name, phone:phone, lineId:line, address:addr
-    })
-  }).catch(function(){});
+    fetch('https://script.google.com/macros/s/AKfycbway1U_69h9zxlU3Aga3rzk_j4R-PzFDjk9enYBTIj4HqEWN44OJ0gaVl8Jb0Kvmn1lwA/exec', {
+      method:'POST', body: JSON.stringify({
+        website:document.getElementById('cWebsite').value,
+        orderRef:ref, mode:currentMode==='pick'?'เลือกงาน':'คละงาน',
+        qty:qty, pricePerUnit:ppu, total:c.total,
+        items:{ p39:c.n, p45:c.p, p69:c.y, p69Detail:y }, swapMax:c.swap,
+        shapes:shapes, sizeS:sz.s, sizeM:sz.m, sizeL:sz.l,
+        styles:styles, styleQty:'',
+        note:note,
+        name:name, phone:phone, lineId:line, address:addr
+      })
+    }).catch(function(){});
 
-  document.getElementById('mainForm').style.display='none';
-  document.getElementById('successScreen').style.display='block';
-  window.scrollTo(0,0);
+    document.getElementById('mainForm').style.display='none';
+    document.getElementById('successScreen').style.display='block';
+    window.scrollTo(0,0);
+  }
 }
 
 updateSummary();
@@ -1376,39 +1453,6 @@ document.querySelector('.hero-cta').addEventListener('click', function(e){
   icon.classList.add('open');
   setTimeout(function(){ document.getElementById('order').scrollIntoView({behavior:'smooth', block:'start'}); }, 50);
 });
-</script>
-<!-- PRICE NOTICE POPUP -->
-<div class="modal-overlay" id="priceNoticeModal" onclick="closePriceNotice(event)" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;align-items:center;justify-content:center;">
-  <div style="background:#fff;border-radius:16px;padding:24px 20px;max-width:300px;width:88%;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,0.2);">
-    <div style="font-size:28px;margin-bottom:8px;">💬</div>
-    <div style="font-weight:700;color:var(--accent);font-size:15px;margin-bottom:10px;">แจ้งให้ทราบก่อนนะคะ</div>
-    <div style="font-size:13px;color:#444;line-height:1.7;margin-bottom:16px;">บางสไตล์มีราคาแตกต่างจากพื้นฐาน<br>ทีมจะแจ้งเรทราคาที่แน่นอน<br>กลับทาง <strong>LINE</strong> ก่อนโอนนะคะ</div>
-    <button onclick="document.getElementById('priceNoticeModal').style.display='none';" style="background:var(--accent);color:#fff;border:none;border-radius:20px;padding:9px 28px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;">รับทราบ</button>
-  </div>
-</div>
-
-<script>
-var _priceNoticeSeen = false;
-var _originalPreviewStyleRef = previewStyleRef;
-previewStyleRef = function(input) {
-  // Limit to 10 files
-  if (input.files && input.files.length > 10) {
-    alert('เลือกได้สูงสุด 10 รูปนะคะ');
-    input.value = '';
-    return;
-  }
-  _originalPreviewStyleRef(input);
-  if (!_priceNoticeSeen && input.files && input.files.length > 0) {
-    _priceNoticeSeen = true;
-    document.getElementById('priceNoticeModal').style.display = 'flex';
-  }
-};
-function closePriceNotice(e) {
-  if (e.target === document.getElementById('priceNoticeModal')) {
-    document.getElementById('priceNoticeModal').style.display = 'none';
-  }
-}
-
 </script>
 <div class="shape-modal" id="shapeModal" onclick="if(event.target===this)closeShapeModal()">
   <div class="shape-modal-inner shape-preview open" id="shapeModalBody"></div>
