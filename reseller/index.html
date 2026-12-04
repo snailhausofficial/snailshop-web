@@ -495,6 +495,54 @@
     font-size: 15px; font-weight: 700; text-decoration: none; margin-top: 8px;
   }
 
+  /* ── 3 ราคา + รูปตัวอย่าง ── */
+  .tier3-row { display: flex; gap: 8px; margin-bottom: 12px; }
+  .tier3 { flex: 1; min-width: 0; border: 1.5px solid var(--border); background: #fff; border-radius: 14px; padding: 8px 4px;
+    text-align: center; font-family: inherit; font-size: 12px; color: var(--muted); cursor: pointer; transition: all .15s; line-height: 1.3; }
+  .tier3 b { display: block; font-size: 21px; font-weight: 900; color: #1a237e; }
+  .tier3.active { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .tier3.active b { color: #fff; }
+  .tier-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .tier-chips button { padding: 5px 13px; border-radius: 20px; border: 1.5px solid var(--border); background: #fff; color: var(--text);
+    font-family: inherit; font-size: 13px; cursor: pointer; }
+  .tier-chips button.on { border-color: var(--accent); color: var(--accent); background: #fff0f8; font-weight: 700; }
+  .gal { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 4px; margin-bottom: 4px; }
+  .gal::-webkit-scrollbar { height: 4px; } .gal::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  .gal button { flex: none; scroll-snap-align: start; border: 0; padding: 0; background: #f6eef2; border-radius: 12px; overflow: hidden; cursor: zoom-in; }
+  .gal img { display: block; height: 210px; width: auto; max-width: 82vw; object-fit: cover; }
+  .gal-empty { border: 1.5px dashed var(--border); border-radius: 10px; background: #fdf5f9; color: var(--muted); font-size: 12px;
+    text-align: center; padding: 28px 12px; line-height: 1.6; width: 100%; }
+  .gal-hint { font-size: 11px; color: var(--muted); margin-bottom: 12px; }
+  .lb { display: none; position: fixed; inset: 0; z-index: 9998; background: rgba(15,8,12,.92); align-items: center; justify-content: center; }
+  .lb.open { display: flex; }
+  .lb img { max-width: 94vw; max-height: 82vh; border-radius: 10px; }
+  .lb button { position: absolute; background: rgba(255,255,255,.14); color: #fff; border: 0; border-radius: 50%; width: 44px; height: 44px;
+    font-size: 22px; cursor: pointer; font-family: inherit; }
+  .lb .lb-x { top: 14px; right: 14px; } .lb .lb-p { left: 10px; top: 50%; } .lb .lb-n { right: 10px; top: 50%; }
+  .lb .lb-c { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: #ddd; font-size: 13px; }
+  /* ใบสั่ง ขั้น 4 */
+  .tq { display: flex; align-items: center; gap: 10px; border: 2px solid var(--border); border-radius: 12px; padding: 8px; margin-bottom: 8px; transition: all .15s; }
+  .tq.on { border-color: var(--accent); background: #fff0f8; }
+  .tq img { width: 54px; height: 54px; object-fit: cover; border-radius: 8px; flex: none; background: #f6eef2; }
+  .tq .tq-t { flex: 1; min-width: 0; font-size: 13px; }
+  .tq .tq-t b { color: var(--accent); font-size: 16px; font-weight: 900; }
+  .tq .tq-t small { display: block; color: var(--muted); font-size: 11px; line-height: 1.4; }
+  .stp { display: flex; align-items: center; border: 1.5px solid var(--border); border-radius: 20px; overflow: hidden; background: #fff; flex: none; }
+  .stp button { width: 32px; height: 34px; border: 0; background: none; font-size: 18px; font-weight: 700; color: var(--accent); cursor: pointer; font-family: inherit; }
+  .stp input { width: 48px; border: 0; text-align: center; font-size: 15px; font-weight: 700; font-family: inherit; color: var(--text); -moz-appearance: textfield; }
+  .stp input::-webkit-outer-spin-button, .stp input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .stp input:focus { outline: none; }
+  .tq-sub { margin: -2px 0 10px 8px; }
+  .tq-sub .tq-sl { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .tq-sub .tq-r { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 3px 0; font-size: 13px; }
+  .tq-sub .stp button { height: 28px; width: 28px; font-size: 16px; } .tq-sub .stp input { width: 40px; font-size: 14px; }
+  .tq-sum { background: #f7f7fc; border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-top: 4px; }
+  .tq-sum div { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+  .tq-sum .tot { border-top: 1px dashed #ccc; margin-top: 6px; padding-top: 6px; font-weight: 900; font-size: 15px; color: #1a237e; }
+  .rule-box { background: #fff8e1; border: 1px solid #ffe08a; border-radius: 10px; padding: 9px 11px; font-size: 12px; margin-top: 10px; line-height: 1.6; color: #5a4a20; }
+  .size-sum { font-size: 12px; margin-top: 8px; color: var(--muted); }
+  .size-sum.bad { color: #e74c3c; font-weight: 700; }
+
   @media (max-width: 480px) {
     .info-grid { grid-template-columns: 1fr; }
     .hero-cta { padding: 13px 28px; font-size: 15px; }
@@ -547,10 +595,10 @@
 })();
 </script>
 <script>
-window.onCfgApplied = function () {   // ถ้าปิดราคาธรรมดา ให้เปิดแท็บเพ้นท์/Y2K แทน
-  var n = document.getElementById('tabNormal'), p = document.getElementById('tabPremium');
-  if (n.classList.contains('cfg-off') && !p.classList.contains('cfg-off') && !p.classList.contains('active')) switchTier('premium');
-  if (p.classList.contains('cfg-off') && !n.classList.contains('cfg-off') && !n.classList.contains('active')) switchTier('normal');
+window.onCfgApplied = function () {   // แท็บราคาที่เปิดอยู่ถูกปิดจากหลังบ้าน → ย้ายไปแท็บแรกที่ยังเปิด · ใบสั่งคิดเงินใหม่
+  var on = ['normal', 'paint', 'y2k'].filter(function (t) { return !document.getElementById('tab_' + t).classList.contains('cfg-off'); });
+  if (on.length && on.indexOf(window.curTier) < 0) switchTier(on[0]);
+  if (typeof renderTypes === 'function') renderTypes();
 };
 </script>
 </head>
@@ -578,39 +626,41 @@ window.onCfgApplied = function () {   // ถ้าปิดราคาธรร
 <div class="section">
   <div class="section-title">💰 ราคาเรทส่ง</div>
 
-  <!-- Tier tabs -->
-  <div style="display:flex;gap:8px;margin-bottom:12px;">
-    <button class="tier-tab active" id="tabNormal" data-cfg="price_normal" onclick="switchTier('normal')">ธรรมดา</button>
-    <button class="tier-tab" id="tabPremium" data-cfg="price_paint,price_y2k" onclick="switchTier('premium')">เพ้นท์ / Y2K</button>
+  <!-- 3 ราคาหลัก · รูปและหมวดแก้ที่หลังบ้าน (site_cats / site_images) -->
+  <div class="tier3-row" role="tablist" aria-label="ราคาเรทส่ง">
+    <button class="tier3 active" id="tab_normal" data-cfg="price_normal" role="tab" onclick="switchTier('normal')"><b>39฿</b>ธรรมดา</button>
+    <button class="tier3" id="tab_paint" data-cfg="price_paint" role="tab" onclick="switchTier('paint')"><b>45฿</b>เพ้นท์ · การ์ตูน</button>
+    <button class="tier3" id="tab_y2k" data-cfg="price_y2k" role="tab" onclick="switchTier('y2k')"><b>69฿</b>Y2K · ปั้น · ชบา</button>
   </div>
+  <div class="tier-chips" id="tierChips" aria-label="หมวดสไตล์"></div>
+  <div class="gal" id="tierGal"><div class="gal-empty">กำลังโหลดรูปตัวอย่าง…</div></div>
+  <div class="gal-hint" id="galHint">ปัดดูรูปเพิ่ม · แตะรูปเพื่อขยาย</div>
 
-  <!-- ธรรมดา -->
-  <div id="tierNormal" data-cfg="price_normal">
-    <div class="tier-example-wrap">
-      <div class="tier-example-ph">รูปตัวอย่างงานธรรมดา<br><small>(เพิ่มทีหลัง)</small></div>
-    </div>
+  <!-- 39 -->
+  <div id="tier_normal" data-cfg="price_normal">
     <table class="price-table">
-      <thead><tr><th>จำนวน</th><th>ราคา/ชุด</th><th>ประหยัด</th></tr></thead>
+      <thead><tr><th>จำนวน (งาน 39฿)</th><th>ราคา/ชุด</th><th>ประหยัด</th></tr></thead>
       <tbody>
         <tr><td>ซื้อทั่วไป</td><td><span class="price-big">฿39</span></td><td>—</td></tr>
         <tr><td>50 ชุดขึ้นไป</td><td><span class="price-big">฿35</span></td><td><span class="save-badge">ประหยัด ฿4/ชุด</span></td></tr>
         <tr><td>100 ชุดขึ้นไป <span class="best-badge">Best</span></td><td><span class="price-big">฿33</span></td><td><span class="save-badge">ประหยัด ฿6/ชุด</span></td></tr>
       </tbody>
     </table>
-    <p style="font-size:11px;color:var(--muted);margin-top:8px;">สไตล์ทั่วไป เช่น หวานๆ แฟรช อลัง ลูกแก้ว เรียบหรู</p>
+    <p style="font-size:11px;color:var(--muted);margin-top:8px;">* ส่วนลดนับเฉพาะจำนวนงาน 39฿ ไม่รวมงานราคาอื่น</p>
   </div>
-
-  <!-- เพ้นท์ / Y2K -->
-  <div id="tierPremium" data-cfg="price_paint,price_y2k" style="display:none;">
-    <div class="tier-example-wrap">
-      <div class="tier-example-ph">รูปตัวอย่างงานเพ้นท์ / Y2K<br><small>(เพิ่มทีหลัง)</small></div>
-    </div>
+  <!-- 45 -->
+  <div id="tier_paint" data-cfg="price_paint" style="display:none;">
     <table class="price-table">
-      <thead><tr><th>สไตล์</th><th>ราคา/ชุด</th><th>หมายเหตุ</th></tr></thead>
-      <tbody>
-        <tr data-cfg="price_paint"><td>เพ้นท์ / อะไหล่การ์ตูน</td><td><span class="price-big">฿45</span></td><td>—</td></tr>
-        <tr data-cfg="price_y2k"><td>Y2K เต็มรูปแบบ <span class="best-badge">Special</span></td><td><span class="price-big">฿69</span></td><td>—</td></tr>
-      </tbody>
+      <thead><tr><th>สไตล์</th><th>ราคา/ชุด</th></tr></thead>
+      <tbody><tr><td>เพ้นท์ / อะไหล่การ์ตูน</td><td><span class="price-big">฿45</span></td></tr></tbody>
+    </table>
+    <p style="font-size:11px;color:var(--muted);margin-top:8px;">* ราคาคงที่ ไม่มีส่วนลดตามจำนวน เนื่องจากงานละเอียด</p>
+  </div>
+  <!-- 69 -->
+  <div id="tier_y2k" data-cfg="price_y2k" style="display:none;">
+    <table class="price-table">
+      <thead><tr><th>สไตล์</th><th>ราคา/ชุด</th></tr></thead>
+      <tbody><tr><td>งานพิเศษ · <span id="y2kNames">Y2K / ปั้น / ชบา</span> <span class="best-badge">Special</span></td><td><span class="price-big">฿69</span></td></tr></tbody>
     </table>
     <p style="font-size:11px;color:var(--muted);margin-top:8px;">* ราคาคงที่ ไม่มีส่วนลดตามจำนวน เนื่องจากงานละเอียด</p>
   </div>
@@ -703,15 +753,16 @@ window.onCfgApplied = function () {   // ถ้าปิดราคาธรร
       <div class="tier-row" id="tierMix">
         <label class="tier-card" onclick="selectTier(this,35)">
           <input type="radio" name="tierMix" value="35">
-          <div class="tier-left"><div class="tier-qty">50 ชุด</div><div class="tier-note">คละลาย เลือกสไตล์ได้</div></div>
+          <div class="tier-left"><div class="tier-qty">งาน 39฿ · 50 ชุดขึ้นไป</div><div class="tier-note">คละลาย เลือกสไตล์ได้</div></div>
           <div><div class="tier-price">35฿</div><div class="tier-unit">/ชุด</div></div>
         </label>
         <label class="tier-card" onclick="selectTier(this,33)">
           <input type="radio" name="tierMix" value="33">
-          <div class="tier-left"><div class="tier-qty">100 ชุด</div><div class="tier-note">คละลาย เลือกสไตล์ได้</div></div>
+          <div class="tier-left"><div class="tier-qty">งาน 39฿ · 100 ชุดขึ้นไป</div><div class="tier-note">คละลาย เลือกสไตล์ได้</div></div>
           <div><div class="tier-price">33฿</div><div class="tier-unit">/ชุด</div></div>
         </label>
       </div>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px;">กดเพื่อใส่จำนวนงาน 39฿ ให้ หรือใส่จำนวนเองทุกราคาที่ขั้น 4 · งาน 45฿ / 69฿ คละรวมในออร์เดอร์เดียวกันได้</div>
     </div>
   </div>
 
@@ -743,26 +794,20 @@ window.onCfgApplied = function () {   // ถ้าปิดราคาธรร
         <div class="size-hint">ชุด</div>
       </div>
     </div>
+    <div class="size-sum" id="sizeSum"></div>
     <a href="#measure" class="measure-link">ไม่แน่ใจไซส์? ดูวิธีวัดหน้าเล็บ</a>
     <div class="notice">S และ L มีจำนวนน้อยมาก — แนะนำสั่ง M เป็นหลักค่ะ · S+L รวมกันไม่เกิน 40 ชุด/ออร์เดอร์</div>
   </div>
 
-  <!-- STEP 4: สไตล์ -->
+  <!-- STEP 4: ประเภทงาน + จำนวน (แทน "สไตล์ที่ชอบ") -->
   <div class="card" id="card-style">
-    <div class="card-title"><div class="step-num">4</div>สไตล์ที่ชอบ <span style="font-size:11px;font-weight:400;color:var(--muted);">(เลือกได้หลายสไตล์)</span></div>
-    <div class="chip-wrap" id="styleChips">
-      <div class="chip" onclick="toggleChip(this,'style')">หวานๆ</div>
-      <div class="chip" onclick="toggleChip(this,'style')">แฟรช</div>
-      <div class="chip" onclick="toggleChip(this,'style')">อลัง</div>
-      <div class="chip" onclick="toggleChip(this,'style')">เพ้นท์</div>
-      <div class="chip" onclick="toggleChip(this,'style')">อะไหล่การ์ตูน</div>
-      <div class="chip" onclick="toggleChip(this,'style')">ลูกแก้ว</div>
-      <div class="chip" onclick="toggleChip(this,'style')">เจ้าสาว</div>
-      <div class="chip" onclick="toggleChip(this,'style')">เรียบหรู</div>
-    </div>
+    <div class="card-title"><div class="step-num">4</div>ประเภทงาน + จำนวน <span style="font-size:11px;font-weight:400;color:var(--muted);">(คละได้หลายราคา)</span></div>
+    <div id="typeRows"></div>
+    <div class="tq-sum" id="typeSum"></div>
+    <div class="rule-box" id="ruleBox">📌 งานคละตามใบสั่ง ร้านขอปรับเปลี่ยนแบบได้ไม่เกิน 5% ของจำนวน · แอดมินถ่ายรูปงานให้ดูก่อนส่งทุกครั้ง</div>
     <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:12px;">
-      <div class="field-label" style="margin-bottom:6px;">จำนวนแต่ละสไตล์ <span style="color:var(--muted);font-size:11px;">(ถ้าต้องการระบุ)</span></div>
-      <textarea class="note-input" id="styleQtyNote" placeholder="เช่น หวานๆ 20 ชุด / อลัง 10 ชุด / เพ้นท์ 20 ชุด" style="min-height:56px;"></textarea>
+      <div class="field-label" style="margin-bottom:6px;">สไตล์ที่อยากได้เป็นพิเศษ <span style="color:var(--muted);font-size:11px;">(ถ้ามี)</span></div>
+      <textarea class="note-input" id="styleQtyNote" placeholder="เช่น 39฿ เน้นหวานๆ 20 ชุด / ไม่เอาสีดำ" style="min-height:56px;" maxlength="500"></textarea>
     </div>
     <div style="margin-top:10px;">
       <div class="field-label" style="margin-bottom:6px;">แนบรูปอ้างอิงสไตล์ <span style="color:var(--muted);font-size:11px;">(ถ้ามี)</span></div>
@@ -815,7 +860,7 @@ window.onCfgApplied = function () {   // ถ้าปิดราคาธรร
   <div class="summary-box" id="orderSummaryBox">
     <div class="summary-row"><span class="label">รูปแบบ</span><span class="value" id="sumMode">—</span></div>
     <div class="summary-row"><span class="label">จำนวนชุด</span><span class="value" id="sumQty">—</span></div>
-    <div class="summary-row"><span class="label">ราคา/ชุด (เบื้องต้น)</span><span class="value" id="sumPpU">—</span></div>
+    <div id="sumLines"></div>
     <div class="summary-total"><span>ยอดประมาณการ</span><span id="sumTotal">— บาท</span></div>
     <div style="font-size:11px;color:var(--muted);margin-top:6px;text-align:center;">* ทีมจะแจ้งราคาสุดท้ายทาง LINE ก่อนโอนค่ะ</div>
   </div>
@@ -835,9 +880,195 @@ window.onCfgApplied = function () {   // ถ้าปิดราคาธรร
   <a href="https://line.me/R/ti/p/@snailshop" class="btn-line" target="_blank">ทัก LINE ทีม Snail</a>
 </div>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="รูปตัวอย่าง" onclick="if(event.target===this)lbClose()">
+  <img id="lbImg" alt="">
+  <button class="lb-x" onclick="lbClose()" aria-label="ปิด">✕</button>
+  <button class="lb-p" onclick="lbGo(-1)" aria-label="รูปก่อนหน้า">‹</button>
+  <button class="lb-n" onclick="lbGo(1)" aria-label="รูปถัดไป">›</button>
+  <div class="lb-c" id="lbC"></div>
+</div>
 <script>
 var currentMode = 'pick';
 var selectedPrice = 39;
+
+/* ══ 3 ราคา + รูปตัวอย่าง + หมวด ══
+   ข้อมูลจากหลังบ้าน order.snailshop.org/staff → 🌐 เว็บไซต์ → รูปตัวอย่าง (ตาราง site_cats / site_images · อ่านอย่างเดียว)
+   โหลดไม่ได้ / ยังไม่มีรูป → ใช้รูปสำรองในโฟลเดอร์ img/ */
+var SB = 'https://aerkekwwzykppjwpdhvh.supabase.co', SB_KEY = 'sb_publishable_bVSZ-bCC_C-Sd34KvVwe0Q_Z7a7JNaw', GAL_KEY = 'snail_gal';
+var TIERS = ['normal', 'paint', 'y2k'];
+var TIER_INFO = {
+  normal: { price: 39, name: 'ธรรมดา', note: '50+ ชุด ฿35 · 100+ ชุด ฿33' },
+  paint:  { price: 45, name: 'เพ้นท์ · การ์ตูน', note: 'ราคาเดียว' },
+  y2k:    { price: 69, name: 'งานพิเศษ', note: 'ราคาเดียว · แยกจำนวนตามแบบได้' }
+};
+var GAL_FALLBACK = {
+  normal: { cats: ['หวานๆ', 'แฟรช', 'อลัง', 'ลูกแก้ว', 'เรียบหรู'], imgs: [{ src: '../img/39-1.webp', cats: [] }] },
+  paint:  { cats: ['เพ้นท์', 'อะไหล่การ์ตูน'], imgs: [{ src: '../img/45-1.webp', cats: [] }] },
+  y2k:    { cats: ['Y2K', 'ปั้น', 'ชบา'], imgs: [{ src: '../img/69-y2k-1.webp', cats: ['Y2K'] }, { src: '../img/69-pan-1.webp', cats: ['ปั้น'] }, { src: '../img/69-chaba-1.webp', cats: ['ชบา'] }] }
+};
+var GAL = null, curTier = 'normal', curCat = '', lbList = [], lbIdx = 0;
+
+function buildGal(raw) {
+  var g = {};
+  TIERS.forEach(function (t) {
+    var cs = (raw.cats || []).filter(function (c) { return c.tier === t; });
+    var names = {}; cs.forEach(function (c) { names[c.id] = c.name; });
+    var imgs = (raw.imgs || []).filter(function (i) { return i.tier === t && /^[a-z0-9]+\/[A-Za-z0-9_.-]+$/.test(i.path); }).map(function (i) {
+      return { src: SB + '/storage/v1/object/public/site-images/' + i.path, cats: (i.cats || []).map(function (id) { return names[id]; }).filter(Boolean) };
+    });
+    var fb = GAL_FALLBACK[t];
+    g[t] = { cats: cs.length ? cs.map(function (c) { return c.name; }) : fb.cats, imgs: imgs.length ? imgs : fb.imgs };
+  });
+  return g;
+}
+function setGal(g) { GAL = g; renderGal(); renderTypes(); }
+function loadGal() {
+  var cached = null;
+  try { cached = JSON.parse(localStorage.getItem(GAL_KEY)); } catch (e) {}
+  if (cached) setGal(buildGal(cached));
+  var t = setTimeout(function () { if (!GAL) setGal(buildGal({})); }, 4000);
+  var get = function (q) { return fetch(SB + '/rest/v1/' + q, { headers: { apikey: SB_KEY } }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); };
+  Promise.all([get('site_cats?select=id,tier,name&order=sort,id'), get('site_images?select=tier,path,cats&order=sort,id')]).then(function (res) {
+    var raw = { cats: res[0], imgs: res[1] };
+    try { localStorage.setItem(GAL_KEY, JSON.stringify(raw)); } catch (e) {}
+    clearTimeout(t); setGal(buildGal(raw));
+  }).catch(function () { clearTimeout(t); if (!GAL) setGal(buildGal({})); });
+}
+
+function switchTier(t) {
+  curTier = t; curCat = '';
+  TIERS.forEach(function (k) {
+    document.getElementById('tab_' + k).classList.toggle('active', k === t);
+    document.getElementById('tab_' + k).setAttribute('aria-selected', k === t);
+    document.getElementById('tier_' + k).style.display = k === t ? 'block' : 'none';
+  });
+  renderGal();
+}
+function renderGal() {
+  var chips = document.getElementById('tierChips'), gal = document.getElementById('tierGal'), hint = document.getElementById('galHint');
+  if (!GAL) return;
+  var g = GAL[curTier];
+  if (g.cats.indexOf(curCat) < 0) curCat = '';
+  chips.textContent = ''; gal.textContent = '';
+  [''].concat(g.cats).forEach(function (c) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = c || 'ทั้งหมด'; b.className = c === curCat ? 'on' : ''; b.setAttribute('aria-pressed', c === curCat);
+    b.onclick = function () { curCat = c; renderGal(); };
+    chips.appendChild(b);
+  });
+  lbList = g.imgs.filter(function (i) { return !curCat || i.cats.indexOf(curCat) >= 0; });
+  if (!lbList.length) {
+    var e = document.createElement('div'); e.className = 'gal-empty';
+    e.textContent = 'ยังไม่มีรูปหมวด "' + curCat + '" บนเว็บ · ทักถามทีมทาง LINE ได้เลยค่ะ';
+    gal.appendChild(e);
+  }
+  lbList.forEach(function (im, k) {
+    var b = document.createElement('button'), img = document.createElement('img');
+    b.type = 'button'; b.setAttribute('aria-label', 'ขยายรูปที่ ' + (k + 1));
+    img.src = im.src; img.alt = 'ตัวอย่างงาน ' + TIER_INFO[curTier].price + '฿' + (im.cats.length ? ' · ' + im.cats.join(', ') : '');
+    if (k > 1) img.loading = 'lazy';
+    b.appendChild(img); b.onclick = function () { lbOpen(k); };
+    gal.appendChild(b);
+  });
+  gal.scrollLeft = 0;
+  hint.textContent = lbList.length > 1 ? lbList.length + ' รูป · ปัดดูรูปเพิ่ม · แตะรูปเพื่อขยาย' : lbList.length ? 'แตะรูปเพื่อขยาย' : '';
+  var y = GAL.y2k.cats.join(' · ');
+  document.getElementById('y2kNames').textContent = GAL.y2k.cats.join(' / ');
+  var tb = document.getElementById('tab_y2k'); tb.textContent = ''; tb.appendChild(document.createElement('b')).textContent = '69฿'; tb.appendChild(document.createTextNode(y));
+}
+function lbOpen(k) { lbIdx = k; lbShow(); document.getElementById('lb').classList.add('open'); document.body.style.overflow = 'hidden'; }
+function lbShow() {
+  var im = lbList[lbIdx]; if (!im) return;
+  var el = document.getElementById('lbImg'); el.src = im.src; el.alt = 'ตัวอย่างงาน ' + TIER_INFO[curTier].price + '฿';
+  document.getElementById('lbC').textContent = (lbIdx + 1) + ' / ' + lbList.length + (im.cats.length ? ' · ' + im.cats.join(', ') : '');
+  document.querySelector('#lb .lb-p').style.display = document.querySelector('#lb .lb-n').style.display = lbList.length > 1 ? '' : 'none';
+}
+function lbGo(d) { lbIdx = (lbIdx + d + lbList.length) % lbList.length; lbShow(); }
+function lbClose() { document.getElementById('lb').classList.remove('open'); document.body.style.overflow = ''; }
+document.addEventListener('keydown', function (e) {
+  if (!document.getElementById('lb').classList.contains('open')) return;
+  if (e.key === 'Escape') lbClose(); else if (e.key === 'ArrowLeft') lbGo(-1); else if (e.key === 'ArrowRight') lbGo(1);
+});
+(function () {
+  var x0 = null, lb = document.getElementById('lb');
+  lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) lbGo(dx < 0 ? 1 : -1); x0 = null; });
+})();
+
+/* ── ใบสั่ง ขั้น 4: จำนวนแยกราคา + คิดเงิน ──
+   39฿: ลดตามจำนวนงาน 39 เท่านั้น (50+ = 35 · 100+ = 33) · 45/69 ราคาเดียว · เปลี่ยนแบบได้ไม่เกิน 5% (ปัดขึ้น) */
+var QTY = { normal: 0, paint: 0, y2k: {} }, MIX69 = 'คละแบบ';
+function tierOn(t) { var el = document.getElementById('tab_' + t); return !!el && !el.classList.contains('cfg-off'); }
+function y2kSum() { var n = 0; for (var k in QTY.y2k) n += QTY.y2k[k] || 0; return n; }
+function qtyOf(t) { return !tierOn(t) ? 0 : t === 'y2k' ? y2kSum() : QTY[t]; }
+function unit39(n) { return n >= 100 ? 33 : n >= 50 ? 35 : 39; }
+function calcOrder() {
+  var n = qtyOf('normal'), p = qtyOf('paint'), y = qtyOf('y2k'), u = unit39(n), lines = [];
+  if (n) lines.push({ t: '39฿ × ' + n + (u !== 39 ? ' (ได้เรท ฿' + u + ')' : ''), v: n * u });
+  if (p) lines.push({ t: '45฿ × ' + p, v: p * 45 });
+  if (y) {
+    var parts = []; for (var k in QTY.y2k) if (QTY.y2k[k] > 0) parts.push(k + ' ' + QTY.y2k[k]);
+    lines.push({ t: '69฿ × ' + y + ' (' + parts.join(' · ') + ')', v: y * 69 });
+  }
+  var qty = n + p + y;
+  return { n: n, p: p, y: y, u: u, lines: lines, qty: qty, total: lines.reduce(function (a, l) { return a + l.v; }, 0), swap: qty ? Math.ceil(qty * 0.05) : 0 };
+}
+function stepper(get, set, label) {
+  var w = document.createElement('div'), m = document.createElement('button'), i = document.createElement('input'), pl = document.createElement('button');
+  w.className = 'stp';
+  m.type = pl.type = 'button'; m.textContent = '−'; pl.textContent = '+';
+  m.setAttribute('aria-label', 'ลด ' + label); pl.setAttribute('aria-label', 'เพิ่ม ' + label);
+  i.type = 'number'; i.inputMode = 'numeric'; i.min = '0'; i.max = '9999'; i.value = get(); i.setAttribute('aria-label', 'จำนวน ' + label);
+  var put = function (v) { v = Math.max(0, Math.min(9999, Math.floor(Number(v) || 0))); set(v); i.value = v; onQty(); };
+  m.onclick = function () { put(get() - 1); }; pl.onclick = function () { put(get() + 1); };
+  i.oninput = function () { put(i.value === '' ? 0 : i.value); if (i.value === '0' && document.activeElement === i) i.select(); };
+  i.onfocus = function () { i.select(); };
+  w.appendChild(m); w.appendChild(i); w.appendChild(pl);
+  return w;
+}
+function renderTypes() {
+  var box = document.getElementById('typeRows');
+  if (!box) return;
+  box.textContent = '';
+  var y2kCats = (GAL || GAL_FALLBACK).y2k.cats.concat([MIX69]), keep = {};
+  y2kCats.forEach(function (c) { keep[c] = QTY.y2k[c] || 0; });
+  QTY.y2k = keep;
+  TIERS.forEach(function (t) {
+    if (!tierOn(t)) return;
+    var info = TIER_INFO[t], row = document.createElement('div'), img = document.createElement('img'), tx = document.createElement('div');
+    row.className = 'tq'; row.id = 'tq_' + t;
+    img.src = ((GAL || GAL_FALLBACK)[t].imgs[0] || {}).src || ''; img.alt = ''; img.loading = 'lazy';
+    tx.className = 'tq-t';
+    tx.appendChild(document.createElement('b')).textContent = info.price + '฿';
+    tx.appendChild(document.createTextNode(' ' + (t === 'y2k' ? info.name + ' · ' + (GAL || GAL_FALLBACK).y2k.cats.join(' / ') : info.name)));
+    tx.appendChild(document.createElement('small')).textContent = info.note;
+    row.appendChild(img); row.appendChild(tx);
+    if (t === 'y2k') {
+      var tot = document.createElement('div'); tot.id = 'y2kTot'; tot.style.cssText = 'font-weight:900;color:var(--accent);flex:none;';
+      row.appendChild(tot); box.appendChild(row);
+      var sub = document.createElement('div'); sub.className = 'tq-sub';
+      sub.appendChild(document.createElement('div')).className = 'tq-sl';
+      sub.firstChild.textContent = 'ใส่จำนวน 69฿ แยกตามแบบ (ไม่ระบุแบบ ใส่ที่ "' + MIX69 + '")';
+      y2kCats.forEach(function (c) {
+        var r = document.createElement('div'); r.className = 'tq-r';
+        r.appendChild(document.createElement('span')).textContent = c;
+        r.appendChild(stepper(function () { return QTY.y2k[c] || 0; }, function (v) { QTY.y2k[c] = v; }, '69 ' + c));
+        sub.appendChild(r);
+      });
+      box.appendChild(sub);
+    } else {
+      row.appendChild(stepper(function () { return QTY[t]; }, function (v) { QTY[t] = v; }, info.price + ' บาท'));
+      box.appendChild(row);
+    }
+  });
+  if (!box.firstChild) box.textContent = 'ตอนนี้ปิดรับออร์เดอร์ทุกราคาชั่วคราว ทัก LINE @snailshop ได้เลยค่ะ';
+  updateSummary();
+}
+function fillM() {   // ไซส์ M = จำนวนงานทั้งหมด − S − L (แก้เองได้)
+  var c = calcOrder(), S = parseInt(document.getElementById('sizeS').value) || 0, L = parseInt(document.getElementById('sizeL').value) || 0;
+  document.getElementById('sizeM').value = Math.max(0, c.qty - S - L);
+}
+function onQty() { fillM(); updateSummary(); }
 
 // ids ของ STEP 2–6, summary, submit ที่ซ่อนได้ใน pick mode
 var PICK_HIDE_IDS = ['card-shape','card-size','card-style','card-note','card-contact','orderSummaryBox','btnSubmit'];
@@ -973,16 +1204,9 @@ setMode(currentMode, null);
 })();
 
 function selectTier(el, price) {
-  el.parentNode.querySelectorAll('.tier-card').forEach(function(c){c.classList.remove('selected');});
-  el.classList.add('selected');
-  selectedPrice = price;
-  if (currentMode==='mix') {
-    if (price===35) { document.getElementById('sizeM').value=50; }
-    if (price===33) { document.getElementById('sizeM').value=100; }
-    document.getElementById('sizeS').value=0;
-    document.getElementById('sizeL').value=0;
-  }
-  updateSummary();
+  if (currentMode !== 'mix') { updateSummary(); return; }
+  QTY.normal = price === 33 ? 100 : 50;   // ทางลัด: ใส่จำนวนงาน 39฿ ให้ (แก้ต่อที่ขั้น 4 ได้)
+  renderTypes(); fillM(); updateSummary();
 }
 
 function toggleChip(el, group) {
@@ -999,14 +1223,40 @@ function getTotalQty() {
 ['sizeS','sizeM','sizeL'].forEach(function(id){
   document.getElementById(id).addEventListener('input', updateSummary);
 });
+loadGal();
 
 function updateSummary() {
-  var qty = getTotalQty();
-  var price = selectedPrice;
-  document.getElementById('sumMode').textContent = currentMode==='pick' ? 'เลือกงาน' : 'คละงาน';
-  document.getElementById('sumQty').textContent = qty>0 ? qty+' ชุด' : '—';
-  document.getElementById('sumPpU').textContent = price>0 ? price+' บาท' : '—';
-  document.getElementById('sumTotal').textContent = (qty>0&&price>0) ? (qty*price).toLocaleString()+' บาท' : '—';
+  if (!document.getElementById('typeSum')) return;
+  var c = calcOrder(), money = function (v) { return v.toLocaleString('th-TH'); };
+  TIERS.forEach(function (t) { var r = document.getElementById('tq_' + t); if (r) r.classList.toggle('on', qtyOf(t) > 0); });
+  var yt = document.getElementById('y2kTot'); if (yt) yt.textContent = c.y ? c.y + ' ชุด' : '';
+  // สรุปในขั้น 4
+  var ts = document.getElementById('typeSum'); ts.textContent = '';
+  if (!c.qty) ts.appendChild(document.createElement('div')).textContent = 'ใส่จำนวนอย่างน้อย 1 ราคา ระบบคิดยอดให้ทันที';
+  c.lines.forEach(function (l) { var d = document.createElement('div'); d.appendChild(document.createElement('span')).textContent = l.t; d.appendChild(document.createElement('span')).textContent = money(l.v); ts.appendChild(d); });
+  if (c.qty) { var d = document.createElement('div'); d.className = 'tot'; d.appendChild(document.createElement('span')).textContent = 'รวม ' + c.qty + ' ชุด (ยังไม่รวมค่าส่ง)'; d.appendChild(document.createElement('span')).textContent = '฿' + money(c.total); ts.appendChild(d); }
+  if (c.n > 0 && c.n < 50) ts.appendChild(document.createElement('div')).textContent = '💡 งาน 39฿ อีก ' + (50 - c.n) + ' ชุด ได้เรท ฿35';
+  else if (c.n >= 50 && c.n < 100) ts.appendChild(document.createElement('div')).textContent = '💡 งาน 39฿ อีก ' + (100 - c.n) + ' ชุด ได้เรท ฿33';
+  document.getElementById('ruleBox').textContent = '📌 งานคละตามใบสั่ง ร้านขอปรับเปลี่ยนแบบได้ไม่เกิน 5% ของจำนวน' + (c.qty ? ' (' + c.qty + ' ชุด = ไม่เกิน ' + c.swap + ' ชุด)' : '') + ' · แอดมินถ่ายรูปงานให้ดูก่อนส่งทุกครั้ง';
+  // ไซส์รวมต้องเท่าจำนวนงาน
+  var sz = getTotalQty(), ss = document.getElementById('sizeSum');
+  ss.textContent = c.qty ? 'รวมไซส์ ' + sz + ' ชุด · จำนวนงาน ' + c.qty + ' ชุด' + (sz !== c.qty ? ' ← ยังไม่ตรงกัน' : ' ✓') : '';
+  ss.classList.toggle('bad', !!c.qty && sz !== c.qty);
+  // ขั้น 1: ไฮไลต์ทางลัดตามจำนวนงาน 39
+  document.querySelectorAll('#tierMix .tier-card').forEach(function (el) {
+    var v = Number(el.querySelector('input').value); el.classList.toggle('selected', currentMode === 'mix' && c.u === v);
+  });
+  // กล่องสรุปยอด
+  document.getElementById('sumMode').textContent = currentMode === 'pick' ? 'เลือกงาน' : 'คละงาน';
+  document.getElementById('sumQty').textContent = c.qty ? c.qty + ' ชุด' : '—';
+  var sl = document.getElementById('sumLines'); sl.textContent = '';
+  c.lines.forEach(function (l) {
+    var r = document.createElement('div'); r.className = 'summary-row';
+    var a = r.appendChild(document.createElement('span')); a.className = 'label'; a.textContent = l.t;
+    var b = r.appendChild(document.createElement('span')); b.className = 'value'; b.textContent = money(l.v) + ' บาท';
+    sl.appendChild(r);
+  });
+  document.getElementById('sumTotal').textContent = c.qty ? money(c.total) + ' บาท' : '— บาท';
 }
 
 function previewStyleRef(input) {
@@ -1040,7 +1290,8 @@ function submitOrder() {
   var phone = document.getElementById('cPhone').value.trim().replace(/[-\s]/g,'');
   var line = document.getElementById('cLine').value.trim();
   var addr = document.getElementById('cAddr').value.trim();
-  var qty = getTotalQty();
+  var c = calcOrder();
+  var qty = c.qty;
   var ok = true;
 
   if (!name||name.split(/\s+/).filter(function(x){return x.length>=2;}).length<2) {
@@ -1055,20 +1306,23 @@ function submitOrder() {
   if (!addr||addr.length<10) {
     if(ok) showFieldErr('cAddr','กรุณากรอกที่อยู่จัดส่งให้ครบ'); ok=false;
   }
-  if (qty===0) { alert('กรุณากรอกจำนวนชุดที่ต้องการค่ะ'); ok=false; }
   if (!ok) return;
+  if (qty===0) { alert('กรุณาใส่จำนวนงานที่ขั้น 4 ค่ะ'); document.getElementById('card-style').scrollIntoView({behavior:'smooth', block:'start'}); return; }
+  if (getTotalQty() !== qty) { alert('จำนวนไซส์รวม (' + getTotalQty() + ' ชุด) ไม่ตรงกับจำนวนงาน (' + qty + ' ชุด) ค่ะ'); document.getElementById('card-size').scrollIntoView({behavior:'smooth', block:'start'}); return; }
 
   var ref = 'SN'+Date.now().toString().slice(-6);
   var shapes = Array.from(document.querySelectorAll('#shapeChips .chip.selected')).map(function(c){return c.dataset.name || c.textContent;});
-  var styles = Array.from(document.querySelectorAll('#styleChips .chip.selected')).map(function(c){return c.textContent;});
+  var styles = c.lines.map(function(l){ return l.t; });
+  var ppu = c.n ? c.u : (c.p && !c.y ? 45 : c.y && !c.p ? 69 : 0);
 
   var refText = [
     'เลขออร์เดอร์: '+ref,
     'รูปแบบ: '+(currentMode==='pick'?'เลือกงาน':'คละงาน'),
-    'จำนวน: '+qty+' ชุด @ '+selectedPrice+' บาท (ประมาณการ)',
+    'จำนวน: '+qty+' ชุด · ยอดประมาณ '+c.total.toLocaleString('th-TH')+' บาท (ยังไม่รวมค่าส่ง)',
+    styles.map(function(t){ return '  • '+t; }).join('\n'),
+    'เปลี่ยนแบบได้ไม่เกิน '+c.swap+' ชุด (5%) · แอดมินถ่ายรูปงานให้ดูก่อนส่ง',
     shapes.length?'ทรง: '+shapes.join(', '):'',
-    styles.length?'สไตล์: '+styles.join(', '):'',
-    document.getElementById('styleQtyNote').value.trim()?'จำนวนสไตล์: '+document.getElementById('styleQtyNote').value.trim():'',
+    document.getElementById('styleQtyNote').value.trim()?'สไตล์ที่อยากได้: '+document.getElementById('styleQtyNote').value.trim():'',
     'ไซส์: S='+document.getElementById('sizeS').value+' M='+document.getElementById('sizeM').value+' L='+document.getElementById('sizeL').value,
     'ชื่อ: '+name,'เบอร์: '+phone,'LINE: '+line,'ที่อยู่: '+addr
   ].filter(Boolean).join('\n');
@@ -1080,7 +1334,8 @@ function submitOrder() {
     method:'POST', body: JSON.stringify({
       website:document.getElementById('cWebsite').value,
       orderRef:ref, mode:currentMode==='pick'?'เลือกงาน':'คละงาน',
-      qty:qty, pricePerUnit:selectedPrice, total:qty*selectedPrice,
+      qty:qty, pricePerUnit:ppu, total:c.total,
+      items:{ p39:c.n, p45:c.p, p69:c.y, p69Detail:QTY.y2k }, swapMax:c.swap,
       shapes:shapes, sizeS:parseInt(document.getElementById('sizeS').value)||0,
       sizeM:parseInt(document.getElementById('sizeM').value)||0,
       sizeL:parseInt(document.getElementById('sizeL').value)||0,
@@ -1153,12 +1408,7 @@ function closePriceNotice(e) {
     document.getElementById('priceNoticeModal').style.display = 'none';
   }
 }
-function switchTier(tier) {
-  document.getElementById('tierNormal').style.display = tier === 'normal' ? 'block' : 'none';
-  document.getElementById('tierPremium').style.display = tier === 'premium' ? 'block' : 'none';
-  document.getElementById('tabNormal').classList.toggle('active', tier === 'normal');
-  document.getElementById('tabPremium').classList.toggle('active', tier === 'premium');
-}
+
 </script>
 <div class="shape-modal" id="shapeModal" onclick="if(event.target===this)closeShapeModal()">
   <div class="shape-modal-inner shape-preview open" id="shapeModalBody"></div>
