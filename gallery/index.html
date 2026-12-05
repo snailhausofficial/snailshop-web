@@ -4,13 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ผลงาน — Snail Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
 <meta name="description" content="ผลงานเล็บ Handmade จริงจาก Snail Shop · ราคาส่ง 39 · 45 · 69 บาท ไม่มีขั้นต่ำ">
 <style>
-  :root { --accent: #b5006e; --bg: #fff7fa; --border: #f0d0e0; --text: #1a1a2e; --muted: #8a6070; }
+  :root { --accent: #B5006E; --bg: #FDECD8; --border: #F5CFD9; --text: #3D2030; --muted: #8a6070; }
+  html { background: var(--bg); }
+  body::before { content: ''; position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: url('../img/pattern.jpg') repeat; background-size: 320px 320px; opacity: 0.18; pointer-events: none; z-index: -1; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Sarabun', 'Noto Sans Thai', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  body { font-family: 'Itim', 'Noto Sans Thai', sans-serif; background: transparent; color: var(--text); min-height: 100vh; }
   .top { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 10px max(14px, calc((100% - 640px) / 2)); background: rgba(255,247,250,.96); border-bottom: 1px solid var(--border);
+    padding: 10px max(14px, calc((100% - 640px) / 2)); background: rgba(253,236,216,.94); border-bottom: 1px solid var(--border);
     backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   .top a { color: var(--accent); text-decoration: none; font-size: 13px; font-weight: 700; padding: 6px 12px; border: 1.5px solid var(--border); border-radius: 20px; background: #fff; }
   .top h1 { font-size: 17px; font-weight: 900; }
