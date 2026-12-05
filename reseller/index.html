@@ -4,14 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Reseller Program — Snail Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
 <style>
   :root {
-    --accent: #b5006e;
-    --accent-soft: #ff8fa3;
-    --bg: #fff7fa;
+    /* CI Snail Shop: paper #FDECD8 · pink #FF8FA3 · pink-deep #B5006E · petal #FFE4F0 · ink #3D2030 · ฟอนต์ Itim */
+    --accent: #B5006E;
+    --accent-soft: #FF8FA3;
+    --bg: #FDECD8;
+    --petal: #FFE4F0;
+    --ink: #3D2030;
     --card: #ffffff;
-    --border: #f0d0e0;
-    --text: #1a1a2e;
+    --border: #F5CFD9;
+    --text: #3D2030;
     --muted: #8a6070;
     --radius: 14px;
     --green: #27ae60;
@@ -19,18 +25,22 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: 'Sarabun', 'Noto Sans Thai', sans-serif;
-    background: var(--bg);
+    font-family: 'Itim', 'Noto Sans Thai', sans-serif;
+    background: transparent;
     color: var(--text);
     min-height: 100vh;
   }
 
+  /* ลายดอกไม้ CI (เหมือนหน้าแรก) */
+  html { background: var(--bg); }
+  body::before { content: ''; position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: url('../img/pattern.jpg') repeat; background-size: 320px 320px;
+    opacity: 0.18; pointer-events: none; z-index: -1; }
   /* ══════════════════════════════
-     HERO — น้ำเงินทอง
+     HERO — ครีม/ชมพู ตาม CI
   ══════════════════════════════ */
   .hero {
-    background: linear-gradient(160deg, #1a237e 0%, #283593 60%, #1565c0 100%);
-    color: #fff;
+    background: linear-gradient(170deg, rgba(255,228,240,.92) 0%, rgba(253,236,216,.6) 100%);
+    color: var(--ink);
     padding: clamp(40px,8vw,72px) clamp(20px,6vw,48px) clamp(32px,6vw,56px);
     text-align: center;
     position: relative;
@@ -39,17 +49,17 @@
   .hero::before {
     content: '';
     position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 70% 30%, rgba(255,215,0,0.08) 0%, transparent 60%);
+    background: radial-gradient(ellipse at 70% 20%, rgba(255,143,163,0.18) 0%, transparent 60%);
     pointer-events: none;
   }
   .hero-badge {
     display: inline-block;
-    border: 1.5px solid rgba(255,215,0,0.6);
+    border: 1.5px solid var(--accent-soft); background: #fff;
     border-radius: 20px;
     padding: 5px 16px;
     font-size: 12px;
     letter-spacing: 2px;
-    color: #ffd700;
+    color: var(--accent);
     margin-bottom: 20px;
     font-weight: 700;
   }
@@ -59,18 +69,19 @@
     line-height: 1.2;
     margin-bottom: 8px;
   }
-  .hero h1 span { color: #ffd700; display: block; }
+  .hero h1 { color: var(--ink); font-weight: 400; }
+  .hero h1 span { color: var(--accent); display: block; }
   .hero-sub {
     font-size: clamp(14px, 3.5vw, 17px);
-    opacity: 0.85;
+    color: var(--muted);
     line-height: 1.6;
     margin-top: 12px;
     margin-bottom: 32px;
   }
   .hero-cta {
     display: inline-block;
-    background: #ffd700;
-    color: #1a237e;
+    background: var(--accent);
+    color: #fff;
     padding: 14px 36px;
     border-radius: 50px;
     font-size: 16px;
@@ -78,15 +89,15 @@
     text-decoration: none;
     letter-spacing: 0.5px;
     transition: transform 0.15s, box-shadow 0.15s;
-    box-shadow: 0 4px 20px rgba(255,215,0,0.4);
+    box-shadow: 0 4px 20px rgba(181,0,110,0.28);
   }
-  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,215,0,0.5); }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(181,0,110,0.36); }
 
   /* ══════════════════════════════
      BENEFIT BAR
   ══════════════════════════════ */
   .benefit-bar {
-    background: #ffd700;
+    background: var(--ink);
     padding: 12px 20px;
     display: flex;
     justify-content: center;
@@ -96,14 +107,14 @@
   .benefit-item {
     font-size: 13px;
     font-weight: 800;
-    color: #1a237e;
+    color: var(--petal);
     display: flex;
     align-items: center;
     gap: 5px;
   }
   .benefit-item .check {
-    background: #1a237e;
-    color: #ffd700;
+    background: var(--accent-soft);
+    color: #fff;
     border-radius: 4px;
     width: 18px; height: 18px;
     font-size: 10px;
@@ -134,7 +145,7 @@
     padding: 10px 14px;
     font-size: 13px;
     font-weight: 800;
-    color: #1a237e;
+    color: var(--ink);
     text-align: left;
     border-bottom: 2px solid #dde;
   }
@@ -147,7 +158,7 @@
   }
   .price-table td:not(:first-child) { text-align: center; }
   .price-table tr:last-child td { border-bottom: none; }
-  .price-big { font-size: 22px; font-weight: 900; color: #1a237e; }
+  .price-big { font-size: 22px; font-weight: 900; color: var(--accent); }
   .save-badge {
     display: inline-block;
     background: #e8f5e9;
@@ -159,8 +170,8 @@
   }
   .best-badge {
     display: inline-block;
-    background: #ffd700;
-    color: #1a237e;
+    background: var(--petal);
+    color: var(--accent);
     border-radius: 20px;
     padding: 2px 8px;
     font-size: 11px;
@@ -208,7 +219,7 @@
      ORDER SECTION DIVIDER
   ══════════════════════════════ */
   .order-divider {
-    background: linear-gradient(135deg, #1a237e, #283593);
+    background: linear-gradient(135deg, #3D2030, #5a2d45);
     color: #fff;
     text-align: center;
     padding: 28px 20px;
@@ -216,7 +227,7 @@
     user-select: none;
     transition: background 0.2s;
   }
-  .order-divider:hover { background: linear-gradient(135deg, #283593, #1565c0); }
+  .order-divider:hover { background: linear-gradient(135deg, #5a2d45, #7a3a5c); }
   .order-divider h2 {
     font-size: clamp(20px, 5vw, 28px);
     font-weight: 900;
@@ -363,7 +374,7 @@
   .slip-preview { margin-top: 10px; }
   .slip-preview img { max-width: 100%; border-radius: 8px; border: 1px solid var(--border); }
   .btn-submit {
-    width: 100%; background: #1a237e; color: #ffd700;
+    width: 100%; background: var(--accent); color: #fff;
     border: none; border-radius: var(--radius);
     padding: 16px; font-size: 16px; font-weight: 900;
     cursor: pointer; letter-spacing: 0.5px;
@@ -371,7 +382,7 @@
     box-shadow: 0 4px 16px rgba(26,35,126,0.25);
   }
   .btn-submit:active { transform: scale(0.98); }
-  .btn-submit:hover { background: #283593; }
+  .btn-submit:hover { background: #8f0057; }
   .notice {
     font-size: 12px; color: var(--muted);
     background: #fffbf2; border-left: 3px solid #f0a500;
@@ -459,11 +470,11 @@
   @media (min-width: 600px) { .shape-modal { align-items: center; } }
   .home-link {
     position: relative; z-index: 2; display: block; width: max-content;
-    margin: calc(-1 * clamp(20px,5vw,48px)) 0 22px; color: #fff; text-decoration: none; font-size: 13px; font-weight: 700;
-    padding: 6px 14px; border: 1.5px solid rgba(255,255,255,.45); border-radius: 20px;
-    background: rgba(255,255,255,.08); transition: background .15s;
+    margin: calc(-1 * clamp(20px,5vw,48px)) 0 22px; color: #B5006E; text-decoration: none; font-size: 13px; font-weight: 700;
+    padding: 6px 14px; border: 1.5px solid #F5CFD9; border-radius: 20px;
+    background: rgba(255,255,255,.85); transition: background .15s;
   }
-  .home-link:hover { background: rgba(255,255,255,.2); }
+  .home-link:hover { background: #FFE4F0; }
   /* วิธีวัด + hover */
   .measure-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 12px; box-shadow: var(--shadow); }
   .measure-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -497,12 +508,12 @@
 
   /* ── แท็บหลัก (ติดด้านบนตอนเลื่อน) ── */
   .ptabs { position: sticky; top: 0; z-index: 50; display: flex; gap: 4px; align-items: center; padding: 8px max(10px, calc((100% - 640px) / 2));
-    background: rgba(255,247,250,.96); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-bottom: 1px solid var(--border); }
+    background: rgba(253,236,216,.94); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-bottom: 1px solid var(--border); }
   .ptabs button { flex: 1; min-width: 0; border: 0; background: none; font-family: inherit; font-size: 13px; color: var(--muted); padding: 9px 2px;
     border-bottom: 2.5px solid transparent; cursor: pointer; white-space: nowrap; }
   .ptabs button.on { color: var(--accent); border-bottom-color: var(--accent); font-weight: 800; }
   .ptabs .pt-order { flex: 1.25; background: var(--accent); color: #fff; border-radius: 20px; border-bottom: 0; font-weight: 800; box-shadow: 0 3px 10px rgba(181,0,110,.25); }
-  .ptabs .pt-order.on { background: #1a237e; color: #ffd700; }
+  .ptabs .pt-order.on { background: var(--ink); color: var(--petal); }
   .pane[hidden] { display: none !important; }
   .go-order { display: block; width: 100%; margin-top: 16px; background: var(--accent); color: #fff; border: 0; border-radius: var(--radius);
     padding: 15px; font-size: 16px; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 4px 16px rgba(181,0,110,.25); }
@@ -568,7 +579,7 @@
   .tq-sub .stp button { height: 28px; width: 28px; font-size: 16px; } .tq-sub .stp input { width: 40px; font-size: 14px; }
   .tq-sum { background: #f7f7fc; border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-top: 4px; }
   .tq-sum div { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
-  .tq-sum .tot { border-top: 1px dashed #ccc; margin-top: 6px; padding-top: 6px; font-weight: 900; font-size: 15px; color: #1a237e; }
+  .tq-sum .tot { border-top: 1px dashed #ccc; margin-top: 6px; padding-top: 6px; font-weight: 900; font-size: 15px; color: var(--ink); }
   .guide-note { background: #fff8e1; border: 1px solid #ffe08a; border-radius: 10px; padding: 8px 11px; font-size: 12.5px; line-height: 1.6; color: #5a4a20; margin-bottom: 10px; }
   .rule-box { background: #fff8e1; border: 1px solid #ffe08a; border-radius: 10px; padding: 9px 11px; font-size: 12px; margin-top: 10px; line-height: 1.6; color: #5a4a20; }
   .size-sum { font-size: 12px; margin-top: 8px; color: var(--muted); }
