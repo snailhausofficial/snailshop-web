@@ -422,6 +422,48 @@
   }).catch(reveal);
 })();
 </script>
+
+  <style id="clean-v3">
+    /* ── v3: พื้นขาว · ลายเฉพาะแถบหัว (ย่อเล็ก) · การ์ดแบบเดิมแต่ขาวทึบให้เด่น ── */
+    html[data-theme="light"] { --bg: #ffffff; --bg-card: #ffffff; --bg-nav: rgba(255,255,255,0.92); }
+    body::before { display: none; }
+    .hero-brand, .hero-note, .pills-section { display: none; }
+    .hero { min-height: 0; padding: 40px 18px 40px; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('img/hero-bokeh.jpg') center/cover no-repeat; }
+    .hero-logo-wrap { margin-bottom: 22px; }
+    .hero-tagline { font-size: clamp(24px, 6vw, 34px); color: var(--accent); margin: 0; letter-spacing: 0; }
+    .choice-card, .gallery-card { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none;
+      border: 1.5px solid #F5CFD9; box-shadow: 0 8px 24px rgba(181,0,110,0.12); }
+    [data-theme="dark"] .choice-card, [data-theme="dark"] .gallery-card { background: var(--bg-card); border-color: var(--border); }
+    .gallery-card { margin-bottom: 0; }
+    /* เกี่ยวกับเรา: พื้นขาว */
+    .about { padding: 44px 20px; }
+    .about-inner { gap: 24px; }
+    .about-text h2 br { display: none; }
+    .stats-grid { flex-direction: row; gap: 8px; padding: 0; background: none; border: 0; backdrop-filter: none; }
+    .stat-sep { display: none; }
+    .stat-item { flex: 1; min-width: 0; text-align: center; background: linear-gradient(160deg, #FFF3E4 0%, #FFE4F0 50%, #FFC2DA 100%); border: 1px solid #FFD0E2; border-radius: 14px; padding: 14px 6px; box-shadow: 0 4px 14px rgba(181,0,110,0.10); }
+    html[data-theme="light"] .stat-label { color: rgba(61,32,48,0.7); }
+    [data-theme="dark"] .stat-item { background: var(--stat-bg); border-color: var(--border); }
+    .stat-num { font-size: 26px; }
+    .stat-label { font-size: 12px; line-height: 1.35; margin-top: 4px; }
+    /* ช่องทาง: แถบชมพูอ่อน */
+    html[data-theme="light"] .channels { background: #FFF4F8; }
+    .channels { backdrop-filter: none; -webkit-backdrop-filter: none; padding: 40px 20px 48px; border-top: 1px solid var(--border); }
+    .channels-inner h2 { font-size: 22px; margin-bottom: 18px; }
+  </style>
+
+  <style id="clean-v3b">
+    /* ช่องทาง + ข้อมูลบริษัท: พื้นโบเก้ผืนเดียวกับหัว ข้อความลอย */
+    .channels, footer { overflow: hidden; }
+    html[data-theme="light"] .bottom-bokeh { background: url('img/hero-bokeh.jpg') center/cover no-repeat; }
+    html[data-theme="light"] .channels { background: none; }
+    html[data-theme="light"] footer { background: none; color: rgba(61,32,48,0.7); padding-top: 8px; }
+    .channels { border-top: 1px solid var(--border); padding-bottom: 28px; }
+    html[data-theme="light"] footer strong { color: #3D2030; }
+    html[data-theme="light"] footer a { color: #B5006E; }
+    footer .ft-line { display: block; width: 60px; height: 1px; background: rgba(181,0,110,.25); margin: 0 auto 18px; }
+  </style>
 </head>
 <body>
 
@@ -514,6 +556,7 @@
     </div>
   </section>
 
+  <div class="bottom-bokeh">
   <!-- CHANNELS -->
   <section class="channels" id="channels">
     <div class="channels-inner">
@@ -533,12 +576,14 @@
 
   <!-- FOOTER -->
   <footer>
+    <span class="ft-line" aria-hidden="true"></span>
     <strong>บริษัท สเนล ร่ำรวยไม่ จำกัด</strong><br>
     เลขที่ผู้เสียภาษี 0135569009158<br>
     <a href="https://www.tiktok.com/@snailshoplll" target="_blank">TikTok @snailshoplll</a> &nbsp;·&nbsp;
     <a href="https://line.me/R/ti/p/@snailshop" target="_blank">LINE @snailshop</a><br><br>
     © 2026 Snail Shop — ทำเพราะชอบ ส่งด้วยใจ
   </footer>
+  </div>
 
   <!-- LEAD OVERLAY -->
   <div class="lead-overlay" id="leadOverlay" role="dialog" aria-modal="true">
