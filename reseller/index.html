@@ -569,6 +569,7 @@
   .tq-sum { background: #f7f7fc; border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-top: 4px; }
   .tq-sum div { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
   .tq-sum .tot { border-top: 1px dashed #ccc; margin-top: 6px; padding-top: 6px; font-weight: 900; font-size: 15px; color: #1a237e; }
+  .guide-note { background: #fff8e1; border: 1px solid #ffe08a; border-radius: 10px; padding: 8px 11px; font-size: 12.5px; line-height: 1.6; color: #5a4a20; margin-bottom: 10px; }
   .rule-box { background: #fff8e1; border: 1px solid #ffe08a; border-radius: 10px; padding: 9px 11px; font-size: 12px; margin-top: 10px; line-height: 1.6; color: #5a4a20; }
   .size-sum { font-size: 12px; margin-top: 8px; color: var(--muted); }
   .size-sum.bad { color: #e74c3c; font-weight: 700; }
@@ -801,6 +802,7 @@ window.onCfgApplied = function () {   // หลังบ้านเปิด/�
   <!-- STEP 2: ประเภทงาน + จำนวน + รูปที่ชอบ -->
   <div class="card" id="card-style">
     <div class="card-title"><div class="step-num">2</div>ประเภทงาน + จำนวน <span style="font-size:11px;font-weight:400;color:var(--muted);">(คละได้หลายราคา)</span></div>
+    <div class="guide-note">💡 รูปเป็น<b>ไกด์สไตล์</b> ไม่ใช่ของในสต็อก · ทีมคละงานสไตล์ใกล้เคียงให้ · 1 แบบอาจไม่มีครบทุกไซส์/ทุกทรง</div>
     <div id="typeRows"></div>
     <div class="tq-sum" id="typeSum"></div>
     <div class="rule-box" id="ruleBox">📌 งานคละตามใบสั่ง ร้านขอปรับเปลี่ยนแบบได้ไม่เกิน 5% ของจำนวน · แอดมินถ่ายรูปงานให้ดูก่อนส่งทุกครั้ง</div>
@@ -921,7 +923,7 @@ var GV = SnailGal.mount(document.getElementById('galMount'), { onTier: showPrice
 SnailGal.onData(function (d) { GAL = d; document.getElementById('y2kNames').textContent = d.y2k.cats.join(' / '); showPricePane(GV.tier); renderTypes(); });
 
 /* ── popup (แทนกล่องเทาของเบราว์เซอร์) ── */
-var RULES = ['ราคาส่ง 39 · 45 · 69 ฿ ไม่มีขั้นต่ำ', 'ส่วนลด 35/33 นับเฉพาะงาน 39฿', 'งานคละ ร้านปรับแบบได้ไม่เกิน 5%', 'แอดมินถ่ายรูปงานให้ดูก่อนส่งเสมอ', 'ค่าส่ง 45฿/ออร์เดอร์ · ทีมแจ้งยอดสุดท้ายทาง LINE ก่อนโอน'];
+var RULES = ['ราคาส่ง 39 · 45 · 69 ฿ ไม่มีขั้นต่ำ', 'ส่วนลด 35/33 นับเฉพาะงาน 39฿', 'งานคละสไตล์ใกล้เคียงรูป ร้านปรับแบบได้ไม่เกิน 5%', 'แอดมินถ่ายรูปงานให้ดูก่อนส่งเสมอ', 'ค่าส่ง 45฿/ออร์เดอร์ · ทีมแจ้งยอดสุดท้ายทาง LINE ก่อนโอน'];
 function sModal(o) {
   return new Promise(function (res) {
     var ov = el('div', 'sm-ov'), box = el('div', 'sm-box'), last = document.activeElement;
