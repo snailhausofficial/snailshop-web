@@ -181,7 +181,7 @@
     '.sg-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}' +
     '.sg-chips button{padding:5px 12px;border-radius:20px;border:1.5px solid #F5CFD9;background:#fff;color:#3D2030;font-family:inherit;font-size:13px;cursor:pointer}' +
     '.sg-chips button.on{border-color:#b5006e;color:#b5006e;background:#fff0f8;font-weight:700}' +
-    '.sg-big{position:relative;border-radius:14px;overflow:hidden;background:#f3e9ee}' +
+    '.sg-big{position:relative;border-radius:14px;overflow:hidden;background:#FFF7FA;border:1px solid #F5CFD9}' +
     '.sg-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}.sg-strip::-webkit-scrollbar{display:none}' +
     '.sg-slide{flex:0 0 100%;scroll-snap-align:center;border:0;padding:0;background:none;cursor:zoom-in;height:min(78vw,420px)}' +
     '.sg-slide img{width:100%;height:100%;object-fit:contain;display:block}' +
