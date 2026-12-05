@@ -141,13 +141,13 @@
   }
   .price-table { width: 100%; border-collapse: collapse; }
   .price-table th {
-    background: #f0f0f8;
+    background: #FFE4F0;
     padding: 10px 14px;
     font-size: 13px;
     font-weight: 800;
     color: var(--ink);
     text-align: left;
-    border-bottom: 2px solid #dde;
+    border-bottom: 2px solid #F5CFD9;
   }
   .price-table th:not(:first-child) { text-align: center; }
   .price-table td {
@@ -577,7 +577,7 @@
   .tq-sub .tq-sl { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
   .tq-sub .tq-r { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 3px 0; font-size: 13px; }
   .tq-sub .stp button { height: 28px; width: 28px; font-size: 16px; } .tq-sub .stp input { width: 40px; font-size: 14px; }
-  .tq-sum { background: #f7f7fc; border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-top: 4px; }
+  .tq-sum { background: #FFF7FA; border: 1px solid #F5CFD9; border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-top: 4px; }
   .tq-sum div { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
   .tq-sum .tot { border-top: 1px dashed #ccc; margin-top: 6px; padding-top: 6px; font-weight: 900; font-size: 15px; color: var(--ink); }
   .guide-note { background: #fff8e1; border: 1px solid #ffe08a; border-radius: 10px; padding: 8px 11px; font-size: 12.5px; line-height: 1.6; color: #5a4a20; margin-bottom: 10px; }
@@ -589,6 +589,12 @@
     .info-grid { grid-template-columns: 1fr; }
     .hero-cta { padding: 13px 28px; font-size: 15px; }
   }
+
+  /* ── โซนทำงาน = พื้นขาว ลายดอกไม้เป็นกรอบรอบนอก ── */
+  .section.pane { background: #fff; border: 1.5px solid #F5CFD9; border-radius: 20px; box-shadow: 0 4px 22px rgba(181,0,110,.07);
+    margin: 16px auto 24px; width: calc(100% - 20px); }
+  .ptabs { background: #fff; }
+  .price-table td { background: #fff; }
 </style>
 <!-- หลังบ้าน: เปิด/ปิดหน้าและส่วนต่างๆ · แก้ที่ order.snailshop.org/staff → อื่นๆ → 🌐 เว็บไซต์ (ตาราง site_settings) -->
 <style>
